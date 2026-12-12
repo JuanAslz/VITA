@@ -1,0 +1,22 @@
+# dependencias y compilados
+node_modules/
+dist/
+servidor/target/
+*.tsbuildinfo
+
+# secretos: nunca a Git (ver servidor/.env.ejemplo)
+.env
+servidor/.env
+servidor/src/main/resources/application-local.properties
+
+# versiones anteriores y copias de seguridad
+legado-nodejs/
+base-de-datos/respaldo-*.sql
+
+# herramientas locales
+.claude/settings.local.json
+.impeccable/
+
+# registros
+*.log
+.DS_Store

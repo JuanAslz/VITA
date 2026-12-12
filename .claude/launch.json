@@ -1,0 +1,17 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "vita-interfaz",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "interfaz", "run", "dev"],
+      "port": 5180
+    },
+    {
+      "name": "nutrired-simulador",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "simulador-nutrired", "run", "dev"],
+      "port": 5190
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+/* VITA — tokens de diseño. Identidad: marfil, verde oscuro, acentos lima. */
+:root {
+  /* color */
+  --marfil: #f4f1e6;
+  --marfil-2: #fbf9f2;
+  --marfil-3: #ece7d6;
+  --verde: #174a33;
+  --verde-2: #0f3524;
+  --verde-3: #21613f;
+  --lima: #b7e63a;
+  --lima-2: #a6d92b;
+  --lima-soft: #e8f3c6;
+  --tinta: #1a271e;
+  --apagado: #566559;
+  --tenue: #76867a;
+  --borde: #ded9c7;
+  --borde-2: #cec8b2;
+  --correcto: #2e7d32;
+  --advertencia: #c77700;
+  --peligro: #c0392b;
+  --agua: #3b8fc7;
+  --agua-soft: #d9ecf7;
+
+  /* sombras / radios */
+  --sombra: 0 1px 2px rgba(20, 40, 28, 0.05), 0 8px 24px rgba(20, 40, 28, 0.07);
+  --sombra-lg: 0 12px 40px rgba(15, 40, 28, 0.18);
+  --radio-pequeno: 10px;
+  --radio-medio: 14px;
+  --radio-grande: 18px;
+
+  /* tipografía */
+  --ff: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --fd: 'Space Grotesk', 'Inter', sans-serif;
+
+  /* layout */
+  --altura-nav: 64px;
+  --ancho-max: 560px;
+
+  color-scheme: light;
+}

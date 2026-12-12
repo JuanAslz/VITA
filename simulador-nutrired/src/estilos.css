@@ -1,0 +1,113 @@
+/* NutriRed: identidad propia (papel claro, tinta azul marino, señal naranja), distinta de VITA. */
+:root {
+  --papel: #f4f1ea;
+  --tarjeta: #fffdf8;
+  --tinta: #1b2340;
+  --tinta-suave: #5a6180;
+  --linea: #ddd6c6;
+  --senal: #e2571c;
+  --senal-suave: #fde7dc;
+  --ok: #1f7a4d;
+  --ok-suave: #dff2e7;
+  --error: #b3261e;
+  --error-suave: #fbe3e1;
+  --mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --sans: 'IBM Plex Sans', system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--papel); color: var(--tinta); font: 15px/1.5 var(--sans); }
+code { font-family: var(--mono); font-size: .86em; background: #ece6d8; padding: .1em .35em; border-radius: 3px; }
+
+.pagina { min-height: 100vh; display: flex; flex-direction: column; }
+
+.barra {
+  display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap;
+  padding: .9rem 1.5rem; background: var(--tinta); color: #f4f1ea;
+  border-bottom: 4px solid var(--senal);
+}
+.marca { display: flex; align-items: center; gap: .75rem; }
+.marca strong { display: block; font-size: 1.15rem; letter-spacing: .02em; }
+.marca small { color: #b9bfd6; font-size: .8rem; }
+.logo svg { fill: var(--senal); stroke: var(--senal); }
+.destino { display: flex; align-items: center; gap: .6rem; font-size: .85rem; color: #d6daea; }
+.destino code { background: #2a3458; color: #fff; }
+.destino a { color: var(--senal); font-weight: 600; text-decoration: none; border-bottom: 1px dashed; }
+.punto { width: 8px; height: 8px; border-radius: 50%; background: #4cd38a; box-shadow: 0 0 0 3px #4cd38a33; }
+
+.rejilla {
+  display: grid; gap: 1.25rem; padding: 1.5rem; flex: 1;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  grid-template-areas: "consultar trafico" "registrar trafico";
+  align-items: start;
+}
+.rejilla > :nth-child(1) { grid-area: consultar; }
+.rejilla > :nth-child(2) { grid-area: registrar; }
+.rejilla > :nth-child(3) { grid-area: trafico; position: sticky; top: 1rem; }
+@media (max-width: 960px) {
+  .rejilla { grid-template-columns: 1fr; grid-template-areas: "consultar" "registrar" "trafico"; }
+  .rejilla > :nth-child(3) { position: static; }
+}
+
+.tarjeta { background: var(--tarjeta); border: 1px solid var(--linea); border-radius: 6px; padding: 1.25rem 1.4rem; }
+.tarjeta h2 { margin: 0 0 .3rem; font-size: 1.05rem; display: flex; align-items: center; gap: .6rem; }
+.num { font-family: var(--mono); font-size: .75rem; color: var(--senal); border: 1px solid var(--senal); padding: 0 .35rem; border-radius: 3px; }
+.ayuda { margin: 0 0 1rem; color: var(--tinta-suave); font-size: .9rem; }
+
+.fila { display: flex; gap: .75rem; align-items: end; }
+.crece { flex: 1; }
+.formulario { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .8rem; }
+.ancho { grid-column: 1 / -1; }
+@media (max-width: 560px) { .formulario { grid-template-columns: 1fr 1fr; } }
+
+.campo { display: flex; flex-direction: column; gap: .25rem; font-size: .8rem; font-weight: 600; color: var(--tinta-suave); }
+.campo input, .campo select {
+  font: 500 .95rem var(--mono); color: var(--tinta); background: #fff;
+  border: 1px solid var(--linea); border-radius: 4px; padding: .55rem .65rem; min-height: 40px;
+}
+.campo input:focus, .campo select:focus { outline: 2px solid var(--senal); outline-offset: 1px; border-color: transparent; }
+.campo em { font-style: normal; font-weight: 500; color: var(--error); font-size: .78rem; }
+.con-error input { border-color: var(--error); background: var(--error-suave); }
+
+.acciones { display: flex; gap: .6rem; justify-content: flex-end; flex-wrap: wrap; margin-top: .25rem; }
+.boton {
+  font: 600 .9rem var(--sans); cursor: pointer; border: 0; border-radius: 4px; min-height: 40px;
+  padding: .55rem 1.1rem; background: var(--senal); color: #fff; transition: transform .12s ease, background .15s ease;
+}
+.boton:hover:not(:disabled) { background: #c84914; }
+.boton:active:not(:disabled) { transform: scale(.97); }
+.boton:disabled { opacity: .55; cursor: not-allowed; }
+.boton.secundario { background: transparent; color: var(--tinta); border: 1px solid var(--linea); }
+.boton.secundario:hover:not(:disabled) { background: #ece6d8; }
+
+.ficha { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .6rem; margin: 1rem 0 0; }
+.ficha div { background: #f7f3ea; border-radius: 4px; padding: .45rem .6rem; }
+.ficha .ancho { grid-column: span 3; }
+.ficha dt { font-size: .7rem; text-transform: uppercase; letter-spacing: .06em; color: var(--tinta-suave); }
+.ficha dd { margin: 0; font: 600 .95rem var(--mono); }
+.sello { font-size: .75rem; padding: .1rem .4rem; border-radius: 3px; background: var(--ok-suave); color: var(--ok); }
+.sello.nutrired { background: var(--senal-suave); color: var(--senal); }
+
+.exito { margin: 1rem 0 0; padding: .7rem .9rem; border-radius: 4px; background: var(--ok-suave); color: var(--ok); }
+.aviso { margin: .25rem 0 0; padding: .6rem .8rem; border-radius: 4px; background: var(--error-suave); color: var(--error); font-size: .88rem; }
+.fault { margin-top: 1rem; padding: .8rem 1rem; border-left: 4px solid var(--error); background: var(--error-suave); border-radius: 0 4px 4px 0; }
+.fault strong { font-family: var(--mono); color: var(--error); font-size: .85rem; }
+.fault p { margin: .25rem 0; }
+.fault ul { margin: .25rem 0 0; padding-left: 1.1rem; font-size: .88rem; }
+
+.meta { display: flex; gap: .6rem; flex-wrap: wrap; align-items: center; font-size: .8rem; color: var(--tinta-suave); margin-bottom: .75rem; }
+.http { font: 600 .75rem var(--mono); padding: .1rem .4rem; border-radius: 3px; }
+.http.ok { background: var(--ok-suave); color: var(--ok); }
+.http.mal { background: var(--error-suave); color: var(--error); }
+.xmls { display: grid; gap: .75rem; }
+.xmls h3 { margin: 0 0 .3rem; font-size: .75rem; text-transform: uppercase; letter-spacing: .08em; color: var(--tinta-suave); }
+pre {
+  margin: 0; max-height: 300px; overflow: auto; padding: .8rem; border-radius: 4px;
+  background: var(--tinta); color: #e6e9f5; font: 12.5px/1.55 var(--mono); white-space: pre;
+}
+.historial { list-style: none; margin: 1rem 0 0; padding: 0; border-top: 1px solid var(--linea); }
+.historial li { display: flex; gap: .6rem; align-items: center; padding: .4rem 0; border-bottom: 1px dashed var(--linea); font-size: .85rem; }
+
+.pie { padding: 1rem 1.5rem; font-size: .78rem; color: var(--tinta-suave); border-top: 1px solid var(--linea); }
+
+@media (prefers-reduced-motion: reduce) { .boton { transition: none; } }

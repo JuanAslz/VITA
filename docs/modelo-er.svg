@@ -1,0 +1,210 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1820 1021" width="1820" height="1021" font-family="Segoe UI, Arial, sans-serif">
+<rect width="100%" height="100%" fill="#fbf9f2"/>
+<text x="40" y="40" font-size="22" font-weight="700" fill="#174a33">VITA · Modelo entidad-relación (vitadb)</text>
+<defs><marker id="pata" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="10" markerHeight="10" orient="auto-start-reverse"><path d="M0 0 L12 6 L0 12" fill="none" stroke="#21613f" stroke-width="1.4"/></marker></defs>
+<path d="M1120 540.5 C730 540.5, 730 168.5, 340 168.5" fill="none" stroke="#21613f" stroke-width="1.4" marker-end="url(#pata)" opacity="0.75"/>
+<path d="M40 354.5 C10 354.5, 10 168.5, 40 168.5" fill="none" stroke="#21613f" stroke-width="1.4" marker-end="url(#pata)" opacity="0.75"/>
+<path d="M1120 893.5 C730 893.5, 730 168.5, 340 168.5" fill="none" stroke="#21613f" stroke-width="1.4" marker-end="url(#pata)" opacity="0.75"/>
+<path d="M400 297.5 C370 297.5, 370 111.5, 400 111.5" fill="none" stroke="#21613f" stroke-width="1.4" marker-end="url(#pata)" opacity="0.75"/>
+<path d="M400 688.5 C362 688.5, 362 540.5, 400 540.5" fill="none" stroke="#21613f" stroke-width="1.4" marker-end="url(#pata)" opacity="0.75"/>
+<path d="M400 707.5 C354 707.5, 354 240.5, 400 240.5" fill="none" stroke="#21613f" stroke-width="1.4" marker-end="url(#pata)" opacity="0.75"/>
+<path d="M40 635.5 C-6 635.5, -6 168.5, 40 168.5" fill="none" stroke="#21613f" stroke-width="1.4" marker-end="url(#pata)" opacity="0.75"/>
+<path d="M760 130.5 C550 130.5, 550 168.5, 340 168.5" fill="none" stroke="#21613f" stroke-width="1.4" marker-end="url(#pata)" opacity="0.75"/>
+<path d="M760 316.5 C550 316.5, 550 168.5, 340 168.5" fill="none" stroke="#21613f" stroke-width="1.4" marker-end="url(#pata)" opacity="0.75"/>
+<path d="M760 616.5 C722 616.5, 722 297.5, 760 297.5" fill="none" stroke="#21613f" stroke-width="1.4" marker-end="url(#pata)" opacity="0.75"/>
+<path d="M1120 411.5 C1090 411.5, 1090 111.5, 1120 111.5" fill="none" stroke="#21613f" stroke-width="1.4" marker-end="url(#pata)" opacity="0.75"/>
+<path d="M1120 707.5 C1074 707.5, 1074 521.5, 1120 521.5" fill="none" stroke="#21613f" stroke-width="1.4" marker-end="url(#pata)" opacity="0.75"/>
+<path d="M1120 726.5 C1090 726.5, 1090 149.5, 1120 149.5" fill="none" stroke="#21613f" stroke-width="1.4" marker-end="url(#pata)" opacity="0.75"/>
+<path d="M1480 130.5 C910 130.5, 910 168.5, 340 168.5" fill="none" stroke="#21613f" stroke-width="1.4" marker-end="url(#pata)" opacity="0.75"/>
+<path d="M1480 278.5 C910 278.5, 910 168.5, 340 168.5" fill="none" stroke="#21613f" stroke-width="1.4" marker-end="url(#pata)" opacity="0.75"/>
+<path d="M40 764.5 C-6 764.5, -6 168.5, 40 168.5" fill="none" stroke="#21613f" stroke-width="1.4" marker-end="url(#pata)" opacity="0.75"/>
+<text x="40" y="60" font-size="12" font-weight="700" fill="#566559" letter-spacing="1.5">USUARIOS</text>
+<g><rect x="40" y="70" width="300" height="190" rx="10" fill="#ffffff" stroke="#cec8b2" stroke-width="1.2"/>
+<path d="M40 80 a10 10 0 0 1 10 -10 h280 a10 10 0 0 1 10 10 v20 h-300 z" fill="#21613f"/>
+<text x="52" y="90" font-size="14" font-weight="700" fill="#fff">usuario_app</text>
+<text x="50" y="114" font-size="10" font-weight="700" fill="#c77700">PK</text><text x="74" y="114" font-size="12" fill="#1a271e" font-weight="700">id</text><text x="330" y="114" font-size="11" fill="#76867a" text-anchor="end">bigint</text>
+<text x="50" y="133" font-size="10" font-weight="700" fill="#7fb800">UQ</text><text x="74" y="133" font-size="12" fill="#1a271e" font-weight="400">usuario *</text><text x="330" y="133" font-size="11" fill="#76867a" text-anchor="end">varchar(30)</text>
+<text x="74" y="152" font-size="12" fill="#1a271e" font-weight="400">hash_contrasena *</text><text x="330" y="152" font-size="11" fill="#76867a" text-anchor="end">varchar(300)</text>
+<text x="50" y="171" font-size="10" font-weight="700" fill="#7fb800">UQ</text><text x="74" y="171" font-size="12" fill="#1a271e" font-weight="400">codigo_usuario *</text><text x="330" y="171" font-size="11" fill="#76867a" text-anchor="end">varchar(20)</text>
+<text x="74" y="190" font-size="12" fill="#1a271e" font-weight="400">nombre *</text><text x="330" y="190" font-size="11" fill="#76867a" text-anchor="end">varchar(60)</text>
+<text x="50" y="209" font-size="10" font-weight="700" fill="#7fb800">UQ</text><text x="74" y="209" font-size="12" fill="#1a271e" font-weight="400">cedula</text><text x="330" y="209" font-size="11" fill="#76867a" text-anchor="end">varchar(10)</text>
+<text x="74" y="228" font-size="12" fill="#1a271e" font-weight="400">rol *</text><text x="330" y="228" font-size="11" fill="#76867a" text-anchor="end">varchar(10)</text>
+<text x="74" y="247" font-size="12" fill="#1a271e" font-weight="400">creado_en *</text><text x="330" y="247" font-size="11" fill="#76867a" text-anchor="end">timestamp</text>
+</g>
+<g><rect x="40" y="294" width="300" height="247" rx="10" fill="#ffffff" stroke="#cec8b2" stroke-width="1.2"/>
+<path d="M40 304 a10 10 0 0 1 10 -10 h280 a10 10 0 0 1 10 10 v20 h-300 z" fill="#21613f"/>
+<text x="52" y="314" font-size="14" font-weight="700" fill="#fff">perfil</text>
+<text x="50" y="338" font-size="10" font-weight="700" fill="#c77700">PK</text><text x="74" y="338" font-size="12" fill="#1a271e" font-weight="700">id</text><text x="330" y="338" font-size="11" fill="#76867a" text-anchor="end">bigint</text>
+<text x="50" y="357" font-size="10" font-weight="700" fill="#3b8fc7">FK</text><text x="74" y="357" font-size="12" fill="#1a271e" font-weight="400">codigo_usuario *</text><text x="330" y="357" font-size="11" fill="#76867a" text-anchor="end">varchar(20)</text>
+<text x="74" y="376" font-size="12" fill="#1a271e" font-weight="400">nombre</text><text x="330" y="376" font-size="11" fill="#76867a" text-anchor="end">varchar(60)</text>
+<text x="74" y="395" font-size="12" fill="#1a271e" font-weight="400">sexo</text><text x="330" y="395" font-size="11" fill="#76867a" text-anchor="end">varchar(1)</text>
+<text x="74" y="414" font-size="12" fill="#1a271e" font-weight="400">actividad</text><text x="330" y="414" font-size="11" fill="#76867a" text-anchor="end">varchar(12)</text>
+<text x="74" y="433" font-size="12" fill="#1a271e" font-weight="400">edad</text><text x="330" y="433" font-size="11" fill="#76867a" text-anchor="end">integer</text>
+<text x="74" y="452" font-size="12" fill="#1a271e" font-weight="400">altura_cm</text><text x="330" y="452" font-size="11" fill="#76867a" text-anchor="end">integer</text>
+<text x="74" y="471" font-size="12" fill="#1a271e" font-weight="400">peso_kg</text><text x="330" y="471" font-size="11" fill="#76867a" text-anchor="end">numeric(5,1)</text>
+<text x="74" y="490" font-size="12" fill="#1a271e" font-weight="400">meta_kg</text><text x="330" y="490" font-size="11" fill="#76867a" text-anchor="end">numeric(5,1)</text>
+<text x="74" y="509" font-size="12" fill="#1a271e" font-weight="400">meta_agua_ml *</text><text x="330" y="509" font-size="11" fill="#76867a" text-anchor="end">integer</text>
+<text x="74" y="528" font-size="12" fill="#1a271e" font-weight="400">confirmado *</text><text x="330" y="528" font-size="11" fill="#76867a" text-anchor="end">boolean</text>
+</g>
+<g><rect x="40" y="575" width="300" height="95" rx="10" fill="#ffffff" stroke="#cec8b2" stroke-width="1.2"/>
+<path d="M40 585 a10 10 0 0 1 10 -10 h280 a10 10 0 0 1 10 10 v20 h-300 z" fill="#21613f"/>
+<text x="52" y="595" font-size="14" font-weight="700" fill="#fff">configuracion_notificacion</text>
+<text x="50" y="619" font-size="10" font-weight="700" fill="#c77700">PK</text><text x="74" y="619" font-size="12" fill="#1a271e" font-weight="700">id</text><text x="330" y="619" font-size="11" fill="#76867a" text-anchor="end">bigint</text>
+<text x="50" y="638" font-size="10" font-weight="700" fill="#3b8fc7">FK</text><text x="74" y="638" font-size="12" fill="#1a271e" font-weight="400">codigo_usuario *</text><text x="330" y="638" font-size="11" fill="#76867a" text-anchor="end">varchar(20)</text>
+<text x="74" y="657" font-size="12" fill="#1a271e" font-weight="400">configuracion *</text><text x="330" y="657" font-size="11" fill="#76867a" text-anchor="end">text</text>
+</g>
+<g><rect x="40" y="704" width="300" height="133" rx="10" fill="#ffffff" stroke="#cec8b2" stroke-width="1.2"/>
+<path d="M40 714 a10 10 0 0 1 10 -10 h280 a10 10 0 0 1 10 10 v20 h-300 z" fill="#21613f"/>
+<text x="52" y="724" font-size="14" font-weight="700" fill="#fff">suscripcion_push</text>
+<text x="50" y="748" font-size="10" font-weight="700" fill="#c77700">PK</text><text x="74" y="748" font-size="12" fill="#1a271e" font-weight="700">id</text><text x="330" y="748" font-size="11" fill="#76867a" text-anchor="end">bigint</text>
+<text x="50" y="767" font-size="10" font-weight="700" fill="#3b8fc7">FK</text><text x="74" y="767" font-size="12" fill="#1a271e" font-weight="400">codigo_usuario *</text><text x="330" y="767" font-size="11" fill="#76867a" text-anchor="end">varchar(20)</text>
+<text x="50" y="786" font-size="10" font-weight="700" fill="#7fb800">UQ</text><text x="74" y="786" font-size="12" fill="#1a271e" font-weight="400">endpoint *</text><text x="330" y="786" font-size="11" fill="#76867a" text-anchor="end">varchar(1000)</text>
+<text x="74" y="805" font-size="12" fill="#1a271e" font-weight="400">p256dh</text><text x="330" y="805" font-size="11" fill="#76867a" text-anchor="end">varchar(500)</text>
+<text x="74" y="824" font-size="12" fill="#1a271e" font-weight="400">auth</text><text x="330" y="824" font-size="11" fill="#76867a" text-anchor="end">varchar(500)</text>
+</g>
+<text x="400" y="60" font-size="12" font-weight="700" fill="#566559" letter-spacing="1.5">CATÁLOGO (CRUD)</text>
+<g><rect x="400" y="70" width="300" height="95" rx="10" fill="#ffffff" stroke="#7fb800" stroke-width="2.5"/>
+<path d="M400 80 a10 10 0 0 1 10 -10 h280 a10 10 0 0 1 10 10 v20 h-300 z" fill="#174a33"/>
+<text x="412" y="90" font-size="14" font-weight="700" fill="#fff">categoria_alimento</text>
+<text x="410" y="114" font-size="10" font-weight="700" fill="#c77700">PK</text><text x="434" y="114" font-size="12" fill="#1a271e" font-weight="700">id</text><text x="690" y="114" font-size="11" fill="#76867a" text-anchor="end">bigint</text>
+<text x="410" y="133" font-size="10" font-weight="700" fill="#7fb800">UQ</text><text x="434" y="133" font-size="12" fill="#1a271e" font-weight="400">codigo *</text><text x="690" y="133" font-size="11" fill="#76867a" text-anchor="end">varchar(3)</text>
+<text x="410" y="152" font-size="10" font-weight="700" fill="#7fb800">UQ</text><text x="434" y="152" font-size="12" fill="#1a271e" font-weight="400">nombre *</text><text x="690" y="152" font-size="11" fill="#76867a" text-anchor="end">varchar(40)</text>
+</g>
+<g><rect x="400" y="199" width="300" height="266" rx="10" fill="#ffffff" stroke="#7fb800" stroke-width="2.5"/>
+<path d="M400 209 a10 10 0 0 1 10 -10 h280 a10 10 0 0 1 10 10 v20 h-300 z" fill="#174a33"/>
+<text x="412" y="219" font-size="14" font-weight="700" fill="#fff">alimento</text>
+<text x="410" y="243" font-size="10" font-weight="700" fill="#c77700">PK</text><text x="434" y="243" font-size="12" fill="#1a271e" font-weight="700">id</text><text x="690" y="243" font-size="11" fill="#76867a" text-anchor="end">bigint</text>
+<text x="410" y="262" font-size="10" font-weight="700" fill="#7fb800">UQ</text><text x="434" y="262" font-size="12" fill="#1a271e" font-weight="400">codigo *</text><text x="690" y="262" font-size="11" fill="#76867a" text-anchor="end">varchar(10)</text>
+<text x="434" y="281" font-size="12" fill="#1a271e" font-weight="400">nombre *</text><text x="690" y="281" font-size="11" fill="#76867a" text-anchor="end">varchar(80)</text>
+<text x="410" y="300" font-size="10" font-weight="700" fill="#3b8fc7">FK</text><text x="434" y="300" font-size="12" fill="#1a271e" font-weight="400">categoria_id *</text><text x="690" y="300" font-size="11" fill="#76867a" text-anchor="end">bigint</text>
+<text x="434" y="319" font-size="12" fill="#1a271e" font-weight="400">kcal *</text><text x="690" y="319" font-size="11" fill="#76867a" text-anchor="end">numeric(6,1)</text>
+<text x="434" y="338" font-size="12" fill="#1a271e" font-weight="400">proteina *</text><text x="690" y="338" font-size="11" fill="#76867a" text-anchor="end">numeric(5,1)</text>
+<text x="434" y="357" font-size="12" fill="#1a271e" font-weight="400">carbohidratos *</text><text x="690" y="357" font-size="11" fill="#76867a" text-anchor="end">numeric(5,1)</text>
+<text x="434" y="376" font-size="12" fill="#1a271e" font-weight="400">grasa *</text><text x="690" y="376" font-size="11" fill="#76867a" text-anchor="end">numeric(5,1)</text>
+<text x="434" y="395" font-size="12" fill="#1a271e" font-weight="400">precio_referencial *</text><text x="690" y="395" font-size="11" fill="#76867a" text-anchor="end">numeric(10,2)</text>
+<text x="434" y="414" font-size="12" fill="#1a271e" font-weight="400">origen *</text><text x="690" y="414" font-size="11" fill="#76867a" text-anchor="end">varchar(10)</text>
+<text x="434" y="433" font-size="12" fill="#1a271e" font-weight="400">creado_en *</text><text x="690" y="433" font-size="11" fill="#76867a" text-anchor="end">timestamp</text>
+<text x="434" y="452" font-size="12" fill="#1a271e" font-weight="400">actualizado_en</text><text x="690" y="452" font-size="11" fill="#76867a" text-anchor="end">timestamp</text>
+</g>
+<g><rect x="400" y="499" width="300" height="95" rx="10" fill="#ffffff" stroke="#cec8b2" stroke-width="1.2"/>
+<path d="M400 509 a10 10 0 0 1 10 -10 h280 a10 10 0 0 1 10 10 v20 h-300 z" fill="#21613f"/>
+<text x="412" y="519" font-size="14" font-weight="700" fill="#fff">receta</text>
+<text x="410" y="543" font-size="10" font-weight="700" fill="#c77700">PK</text><text x="434" y="543" font-size="12" fill="#1a271e" font-weight="700">id</text><text x="690" y="543" font-size="11" fill="#76867a" text-anchor="end">bigint</text>
+<text x="410" y="562" font-size="10" font-weight="700" fill="#7fb800">UQ</text><text x="434" y="562" font-size="12" fill="#1a271e" font-weight="400">nombre *</text><text x="690" y="562" font-size="11" fill="#76867a" text-anchor="end">varchar(80)</text>
+<text x="434" y="581" font-size="12" fill="#1a271e" font-weight="400">porciones *</text><text x="690" y="581" font-size="11" fill="#76867a" text-anchor="end">integer</text>
+</g>
+<g><rect x="400" y="628" width="300" height="152" rx="10" fill="#ffffff" stroke="#cec8b2" stroke-width="1.2"/>
+<path d="M400 638 a10 10 0 0 1 10 -10 h280 a10 10 0 0 1 10 10 v20 h-300 z" fill="#21613f"/>
+<text x="412" y="648" font-size="14" font-weight="700" fill="#fff">receta_ingrediente</text>
+<text x="410" y="672" font-size="10" font-weight="700" fill="#c77700">PK</text><text x="434" y="672" font-size="12" fill="#1a271e" font-weight="700">id</text><text x="690" y="672" font-size="11" fill="#76867a" text-anchor="end">bigint</text>
+<text x="410" y="691" font-size="10" font-weight="700" fill="#3b8fc7">FK</text><text x="434" y="691" font-size="12" fill="#1a271e" font-weight="400">receta_id *</text><text x="690" y="691" font-size="11" fill="#76867a" text-anchor="end">bigint</text>
+<text x="410" y="710" font-size="10" font-weight="700" fill="#3b8fc7">FK</text><text x="434" y="710" font-size="12" fill="#1a271e" font-weight="400">alimento_id *</text><text x="690" y="710" font-size="11" fill="#76867a" text-anchor="end">bigint</text>
+<text x="434" y="729" font-size="12" fill="#1a271e" font-weight="400">nombre *</text><text x="690" y="729" font-size="11" fill="#76867a" text-anchor="end">varchar(80)</text>
+<text x="434" y="748" font-size="12" fill="#1a271e" font-weight="400">gramos *</text><text x="690" y="748" font-size="11" fill="#76867a" text-anchor="end">numeric(7,1)</text>
+<text x="434" y="767" font-size="12" fill="#1a271e" font-weight="400">nota</text><text x="690" y="767" font-size="11" fill="#76867a" text-anchor="end">varchar(60)</text>
+</g>
+<text x="760" y="60" font-size="12" font-weight="700" fill="#566559" letter-spacing="1.5">COMIDAS</text>
+<g><rect x="760" y="70" width="300" height="152" rx="10" fill="#ffffff" stroke="#cec8b2" stroke-width="1.2"/>
+<path d="M760 80 a10 10 0 0 1 10 -10 h280 a10 10 0 0 1 10 10 v20 h-300 z" fill="#21613f"/>
+<text x="772" y="90" font-size="14" font-weight="700" fill="#fff">ranura_comida</text>
+<text x="770" y="114" font-size="10" font-weight="700" fill="#c77700">PK</text><text x="794" y="114" font-size="12" fill="#1a271e" font-weight="700">id</text><text x="1050" y="114" font-size="11" fill="#76867a" text-anchor="end">bigint</text>
+<text x="770" y="133" font-size="10" font-weight="700" fill="#3b8fc7">FK</text><text x="794" y="133" font-size="12" fill="#1a271e" font-weight="400">codigo_usuario *</text><text x="1050" y="133" font-size="11" fill="#76867a" text-anchor="end">varchar(20)</text>
+<text x="770" y="152" font-size="10" font-weight="700" fill="#7fb800">UQ</text><text x="794" y="152" font-size="12" fill="#1a271e" font-weight="400">clave_ranura *</text><text x="1050" y="152" font-size="11" fill="#76867a" text-anchor="end">varchar(2)</text>
+<text x="794" y="171" font-size="12" fill="#1a271e" font-weight="400">nombre *</text><text x="1050" y="171" font-size="11" fill="#76867a" text-anchor="end">varchar(30)</text>
+<text x="794" y="190" font-size="12" fill="#1a271e" font-weight="400">hora *</text><text x="1050" y="190" font-size="11" fill="#76867a" text-anchor="end">varchar(5)</text>
+<text x="794" y="209" font-size="12" fill="#1a271e" font-weight="400">orden *</text><text x="1050" y="209" font-size="11" fill="#76867a" text-anchor="end">integer</text>
+</g>
+<g><rect x="760" y="256" width="300" height="266" rx="10" fill="#ffffff" stroke="#cec8b2" stroke-width="1.2"/>
+<path d="M760 266 a10 10 0 0 1 10 -10 h280 a10 10 0 0 1 10 10 v20 h-300 z" fill="#21613f"/>
+<text x="772" y="276" font-size="14" font-weight="700" fill="#fff">registro_comida</text>
+<text x="770" y="300" font-size="10" font-weight="700" fill="#c77700">PK</text><text x="794" y="300" font-size="12" fill="#1a271e" font-weight="700">id</text><text x="1050" y="300" font-size="11" fill="#76867a" text-anchor="end">bigint</text>
+<text x="770" y="319" font-size="10" font-weight="700" fill="#3b8fc7">FK</text><text x="794" y="319" font-size="12" fill="#1a271e" font-weight="400">codigo_usuario *</text><text x="1050" y="319" font-size="11" fill="#76867a" text-anchor="end">varchar(20)</text>
+<text x="794" y="338" font-size="12" fill="#1a271e" font-weight="400">fecha *</text><text x="1050" y="338" font-size="11" fill="#76867a" text-anchor="end">date</text>
+<text x="794" y="357" font-size="12" fill="#1a271e" font-weight="400">clave_ranura *</text><text x="1050" y="357" font-size="11" fill="#76867a" text-anchor="end">varchar(2)</text>
+<text x="794" y="376" font-size="12" fill="#1a271e" font-weight="400">nombre *</text><text x="1050" y="376" font-size="11" fill="#76867a" text-anchor="end">varchar(60)</text>
+<text x="794" y="395" font-size="12" fill="#1a271e" font-weight="400">kcal *</text><text x="1050" y="395" font-size="11" fill="#76867a" text-anchor="end">integer</text>
+<text x="794" y="414" font-size="12" fill="#1a271e" font-weight="400">proteina *</text><text x="1050" y="414" font-size="11" fill="#76867a" text-anchor="end">numeric(6,1)</text>
+<text x="794" y="433" font-size="12" fill="#1a271e" font-weight="400">carbohidratos *</text><text x="1050" y="433" font-size="11" fill="#76867a" text-anchor="end">numeric(6,1)</text>
+<text x="794" y="452" font-size="12" fill="#1a271e" font-weight="400">grasa *</text><text x="1050" y="452" font-size="11" fill="#76867a" text-anchor="end">numeric(6,1)</text>
+<text x="794" y="471" font-size="12" fill="#1a271e" font-weight="400">estimado *</text><text x="1050" y="471" font-size="11" fill="#76867a" text-anchor="end">boolean</text>
+<text x="794" y="490" font-size="12" fill="#1a271e" font-weight="400">hora</text><text x="1050" y="490" font-size="11" fill="#76867a" text-anchor="end">varchar(5)</text>
+<text x="794" y="509" font-size="12" fill="#1a271e" font-weight="400">creado_en *</text><text x="1050" y="509" font-size="11" fill="#76867a" text-anchor="end">timestamp</text>
+</g>
+<g><rect x="760" y="556" width="300" height="114" rx="10" fill="#ffffff" stroke="#cec8b2" stroke-width="1.2"/>
+<path d="M760 566 a10 10 0 0 1 10 -10 h280 a10 10 0 0 1 10 10 v20 h-300 z" fill="#21613f"/>
+<text x="772" y="576" font-size="14" font-weight="700" fill="#fff">registro_comida_item</text>
+<text x="770" y="600" font-size="10" font-weight="700" fill="#c77700">PK</text><text x="794" y="600" font-size="12" fill="#1a271e" font-weight="700">id</text><text x="1050" y="600" font-size="11" fill="#76867a" text-anchor="end">bigint</text>
+<text x="770" y="619" font-size="10" font-weight="700" fill="#3b8fc7">FK</text><text x="794" y="619" font-size="12" fill="#1a271e" font-weight="400">registro_comida_id *</text><text x="1050" y="619" font-size="11" fill="#76867a" text-anchor="end">bigint</text>
+<text x="794" y="638" font-size="12" fill="#1a271e" font-weight="400">nombre *</text><text x="1050" y="638" font-size="11" fill="#76867a" text-anchor="end">varchar(80)</text>
+<text x="794" y="657" font-size="12" fill="#1a271e" font-weight="400">gramos *</text><text x="1050" y="657" font-size="11" fill="#76867a" text-anchor="end">numeric(7,1)</text>
+</g>
+<text x="1120" y="60" font-size="12" font-weight="700" fill="#566559" letter-spacing="1.5">ENTRENAMIENTO</text>
+<g><rect x="1120" y="70" width="300" height="247" rx="10" fill="#ffffff" stroke="#cec8b2" stroke-width="1.2"/>
+<path d="M1120 80 a10 10 0 0 1 10 -10 h280 a10 10 0 0 1 10 10 v20 h-300 z" fill="#21613f"/>
+<text x="1132" y="90" font-size="14" font-weight="700" fill="#fff">ejercicio</text>
+<text x="1130" y="114" font-size="10" font-weight="700" fill="#c77700">PK</text><text x="1154" y="114" font-size="12" fill="#1a271e" font-weight="700">id</text><text x="1410" y="114" font-size="11" fill="#76867a" text-anchor="end">bigint</text>
+<text x="1154" y="133" font-size="12" fill="#1a271e" font-weight="400">dia_id *</text><text x="1410" y="133" font-size="11" fill="#76867a" text-anchor="end">varchar(10)</text>
+<text x="1130" y="152" font-size="10" font-weight="700" fill="#7fb800">UQ</text><text x="1154" y="152" font-size="12" fill="#1a271e" font-weight="400">clave_ejercicio *</text><text x="1410" y="152" font-size="11" fill="#76867a" text-anchor="end">varchar(40)</text>
+<text x="1154" y="171" font-size="12" fill="#1a271e" font-weight="400">orden *</text><text x="1410" y="171" font-size="11" fill="#76867a" text-anchor="end">integer</text>
+<text x="1154" y="190" font-size="12" fill="#1a271e" font-weight="400">nombre *</text><text x="1410" y="190" font-size="11" fill="#76867a" text-anchor="end">varchar(60)</text>
+<text x="1154" y="209" font-size="12" fill="#1a271e" font-weight="400">grupo</text><text x="1410" y="209" font-size="11" fill="#76867a" text-anchor="end">varchar(60)</text>
+<text x="1154" y="228" font-size="12" fill="#1a271e" font-weight="400">tecnica</text><text x="1410" y="228" font-size="11" fill="#76867a" text-anchor="end">varchar(1000)</text>
+<text x="1154" y="247" font-size="12" fill="#1a271e" font-weight="400">series</text><text x="1410" y="247" font-size="11" fill="#76867a" text-anchor="end">varchar(10)</text>
+<text x="1154" y="266" font-size="12" fill="#1a271e" font-weight="400">reps</text><text x="1410" y="266" font-size="11" fill="#76867a" text-anchor="end">varchar(30)</text>
+<text x="1154" y="285" font-size="12" fill="#1a271e" font-weight="400">descanso</text><text x="1410" y="285" font-size="11" fill="#76867a" text-anchor="end">varchar(20)</text>
+<text x="1154" y="304" font-size="12" fill="#1a271e" font-weight="400">casa</text><text x="1410" y="304" font-size="11" fill="#76867a" text-anchor="end">varchar(1000)</text>
+</g>
+<g><rect x="1120" y="351" width="300" height="95" rx="10" fill="#ffffff" stroke="#cec8b2" stroke-width="1.2"/>
+<path d="M1120 361 a10 10 0 0 1 10 -10 h280 a10 10 0 0 1 10 10 v20 h-300 z" fill="#21613f"/>
+<text x="1132" y="371" font-size="14" font-weight="700" fill="#fff">ejercicio_sustitucion</text>
+<text x="1130" y="395" font-size="10" font-weight="700" fill="#c77700">PK</text><text x="1154" y="395" font-size="12" fill="#1a271e" font-weight="700">id</text><text x="1410" y="395" font-size="11" fill="#76867a" text-anchor="end">bigint</text>
+<text x="1130" y="414" font-size="10" font-weight="700" fill="#3b8fc7">FK</text><text x="1154" y="414" font-size="12" fill="#1a271e" font-weight="400">ejercicio_id *</text><text x="1410" y="414" font-size="11" fill="#76867a" text-anchor="end">bigint</text>
+<text x="1154" y="433" font-size="12" fill="#1a271e" font-weight="400">sustitucion *</text><text x="1410" y="433" font-size="11" fill="#76867a" text-anchor="end">varchar(300)</text>
+</g>
+<g><rect x="1120" y="480" width="300" height="133" rx="10" fill="#ffffff" stroke="#cec8b2" stroke-width="1.2"/>
+<path d="M1120 490 a10 10 0 0 1 10 -10 h280 a10 10 0 0 1 10 10 v20 h-300 z" fill="#21613f"/>
+<text x="1132" y="500" font-size="14" font-weight="700" fill="#fff">sesion_entreno</text>
+<text x="1130" y="524" font-size="10" font-weight="700" fill="#c77700">PK</text><text x="1154" y="524" font-size="12" fill="#1a271e" font-weight="700">id</text><text x="1410" y="524" font-size="11" fill="#76867a" text-anchor="end">bigint</text>
+<text x="1130" y="543" font-size="10" font-weight="700" fill="#3b8fc7">FK</text><text x="1154" y="543" font-size="12" fill="#1a271e" font-weight="400">codigo_usuario *</text><text x="1410" y="543" font-size="11" fill="#76867a" text-anchor="end">varchar(20)</text>
+<text x="1130" y="562" font-size="10" font-weight="700" fill="#7fb800">UQ</text><text x="1154" y="562" font-size="12" fill="#1a271e" font-weight="400">fecha *</text><text x="1410" y="562" font-size="11" fill="#76867a" text-anchor="end">date</text>
+<text x="1154" y="581" font-size="12" fill="#1a271e" font-weight="400">dia_id</text><text x="1410" y="581" font-size="11" fill="#76867a" text-anchor="end">varchar(10)</text>
+<text x="1154" y="600" font-size="12" fill="#1a271e" font-weight="400">hecho *</text><text x="1410" y="600" font-size="11" fill="#76867a" text-anchor="end">boolean</text>
+</g>
+<g><rect x="1120" y="647" width="300" height="152" rx="10" fill="#ffffff" stroke="#cec8b2" stroke-width="1.2"/>
+<path d="M1120 657 a10 10 0 0 1 10 -10 h280 a10 10 0 0 1 10 10 v20 h-300 z" fill="#21613f"/>
+<text x="1132" y="667" font-size="14" font-weight="700" fill="#fff">registro_serie</text>
+<text x="1130" y="691" font-size="10" font-weight="700" fill="#c77700">PK</text><text x="1154" y="691" font-size="12" fill="#1a271e" font-weight="700">id</text><text x="1410" y="691" font-size="11" fill="#76867a" text-anchor="end">bigint</text>
+<text x="1130" y="710" font-size="10" font-weight="700" fill="#3b8fc7">FK</text><text x="1154" y="710" font-size="12" fill="#1a271e" font-weight="400">sesion_id *</text><text x="1410" y="710" font-size="11" fill="#76867a" text-anchor="end">bigint</text>
+<text x="1130" y="729" font-size="10" font-weight="700" fill="#3b8fc7">FK</text><text x="1154" y="729" font-size="12" fill="#1a271e" font-weight="400">clave_ejercicio *</text><text x="1410" y="729" font-size="11" fill="#76867a" text-anchor="end">varchar(40)</text>
+<text x="1154" y="748" font-size="12" fill="#1a271e" font-weight="400">serie *</text><text x="1410" y="748" font-size="11" fill="#76867a" text-anchor="end">integer</text>
+<text x="1154" y="767" font-size="12" fill="#1a271e" font-weight="400">kg</text><text x="1410" y="767" font-size="11" fill="#76867a" text-anchor="end">numeric(6,2)</text>
+<text x="1154" y="786" font-size="12" fill="#1a271e" font-weight="400">reps</text><text x="1410" y="786" font-size="11" fill="#76867a" text-anchor="end">integer</text>
+</g>
+<g><rect x="1120" y="833" width="300" height="114" rx="10" fill="#ffffff" stroke="#cec8b2" stroke-width="1.2"/>
+<path d="M1120 843 a10 10 0 0 1 10 -10 h280 a10 10 0 0 1 10 10 v20 h-300 z" fill="#21613f"/>
+<text x="1132" y="853" font-size="14" font-weight="700" fill="#fff">plan_dia</text>
+<text x="1130" y="877" font-size="10" font-weight="700" fill="#c77700">PK</text><text x="1154" y="877" font-size="12" fill="#1a271e" font-weight="700">id</text><text x="1410" y="877" font-size="11" fill="#76867a" text-anchor="end">bigint</text>
+<text x="1130" y="896" font-size="10" font-weight="700" fill="#3b8fc7">FK</text><text x="1154" y="896" font-size="12" fill="#1a271e" font-weight="400">codigo_usuario *</text><text x="1410" y="896" font-size="11" fill="#76867a" text-anchor="end">varchar(20)</text>
+<text x="1130" y="915" font-size="10" font-weight="700" fill="#7fb800">UQ</text><text x="1154" y="915" font-size="12" fill="#1a271e" font-weight="400">fecha *</text><text x="1410" y="915" font-size="11" fill="#76867a" text-anchor="end">date</text>
+<text x="1154" y="934" font-size="12" fill="#1a271e" font-weight="400">dia_id *</text><text x="1410" y="934" font-size="11" fill="#76867a" text-anchor="end">varchar(10)</text>
+</g>
+<text x="1480" y="60" font-size="12" font-weight="700" fill="#566559" letter-spacing="1.5">PROGRESO Y AGUA</text>
+<g><rect x="1480" y="70" width="300" height="114" rx="10" fill="#ffffff" stroke="#cec8b2" stroke-width="1.2"/>
+<path d="M1480 80 a10 10 0 0 1 10 -10 h280 a10 10 0 0 1 10 10 v20 h-300 z" fill="#21613f"/>
+<text x="1492" y="90" font-size="14" font-weight="700" fill="#fff">registro_peso</text>
+<text x="1490" y="114" font-size="10" font-weight="700" fill="#c77700">PK</text><text x="1514" y="114" font-size="12" fill="#1a271e" font-weight="700">id</text><text x="1770" y="114" font-size="11" fill="#76867a" text-anchor="end">bigint</text>
+<text x="1490" y="133" font-size="10" font-weight="700" fill="#3b8fc7">FK</text><text x="1514" y="133" font-size="12" fill="#1a271e" font-weight="400">codigo_usuario *</text><text x="1770" y="133" font-size="11" fill="#76867a" text-anchor="end">varchar(20)</text>
+<text x="1490" y="152" font-size="10" font-weight="700" fill="#7fb800">UQ</text><text x="1514" y="152" font-size="12" fill="#1a271e" font-weight="400">fecha *</text><text x="1770" y="152" font-size="11" fill="#76867a" text-anchor="end">date</text>
+<text x="1514" y="171" font-size="12" fill="#1a271e" font-weight="400">kg *</text><text x="1770" y="171" font-size="11" fill="#76867a" text-anchor="end">numeric(5,1)</text>
+</g>
+<g><rect x="1480" y="218" width="300" height="133" rx="10" fill="#ffffff" stroke="#cec8b2" stroke-width="1.2"/>
+<path d="M1480 228 a10 10 0 0 1 10 -10 h280 a10 10 0 0 1 10 10 v20 h-300 z" fill="#21613f"/>
+<text x="1492" y="238" font-size="14" font-weight="700" fill="#fff">registro_agua</text>
+<text x="1490" y="262" font-size="10" font-weight="700" fill="#c77700">PK</text><text x="1514" y="262" font-size="12" fill="#1a271e" font-weight="700">id</text><text x="1770" y="262" font-size="11" fill="#76867a" text-anchor="end">bigint</text>
+<text x="1490" y="281" font-size="10" font-weight="700" fill="#3b8fc7">FK</text><text x="1514" y="281" font-size="12" fill="#1a271e" font-weight="400">codigo_usuario *</text><text x="1770" y="281" font-size="11" fill="#76867a" text-anchor="end">varchar(20)</text>
+<text x="1514" y="300" font-size="12" fill="#1a271e" font-weight="400">fecha *</text><text x="1770" y="300" font-size="11" fill="#76867a" text-anchor="end">date</text>
+<text x="1514" y="319" font-size="12" fill="#1a271e" font-weight="400">ml *</text><text x="1770" y="319" font-size="11" fill="#76867a" text-anchor="end">integer</text>
+<text x="1514" y="338" font-size="12" fill="#1a271e" font-weight="400">hora</text><text x="1770" y="338" font-size="11" fill="#76867a" text-anchor="end">varchar(5)</text>
+</g>
+<text x="40" y="1007" font-size="11" fill="#566559">PK clave primaria (BIGINT GENERATED ALWAYS AS IDENTITY) · FK clave foránea · UQ única · * NOT NULL · Las flechas van de la FK a la tabla referenciada. Generado desde information_schema.</text>
+</svg>

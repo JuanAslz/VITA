@@ -1,0 +1,555 @@
+{
+  "_type": "export",
+  "__export_format": 4,
+  "__export_date": "2026-12-11T15:31:18.628Z",
+  "__export_source": "vita.generador",
+  "resources": [
+    {
+      "_id": "wrk_vita",
+      "_type": "workspace",
+      "name": "VITA · REST + SOAP",
+      "description": "Colección del proyecto VITA (LP2).",
+      "scope": "collection"
+    },
+    {
+      "_id": "env_base",
+      "_type": "environment",
+      "parentId": "wrk_vita",
+      "name": "Base",
+      "data": {
+        "base": "http://localhost:8080/api/v1",
+        "soap": "http://localhost:8081/soap/alimentos",
+        "usuario": "juan",
+        "contrasena": "escribe-aqui-ADMIN_CONTRASENA-del-.env",
+        "token": "{% response 'body', 'req_login', 'b64::JC50b2tlbg==::46b', 'when-expired', 60 %}"
+      }
+    },
+    {
+      "_id": "fld_auth",
+      "_type": "request_group",
+      "parentId": "wrk_vita",
+      "name": "1. Autenticación (JWT)",
+      "metaSortKey": 1
+    },
+    {
+      "_id": "req_login",
+      "_type": "request",
+      "parentId": "fld_auth",
+      "name": "Iniciar sesión → 200 + token",
+      "method": "POST",
+      "url": "{{ _.base }}/autenticacion/iniciar-sesion",
+      "metaSortKey": 0,
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"usuario\": \"{{ _.usuario }}\",\n  \"contrasena\": \"{{ _.contrasena }}\"\n}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "description": "Devuelve el JWT. Las demás peticiones lo toman de aquí automáticamente."
+    },
+    {
+      "_id": "req_login_mal",
+      "_type": "request",
+      "parentId": "fld_auth",
+      "name": "Credenciales malas → 401",
+      "method": "POST",
+      "url": "{{ _.base }}/autenticacion/iniciar-sesion",
+      "metaSortKey": 1,
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"usuario\": \"juan\",\n  \"contrasena\": \"incorrecta\"\n}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "description": ""
+    },
+    {
+      "_id": "req_sin_token",
+      "_type": "request",
+      "parentId": "fld_auth",
+      "name": "Sin token → 401",
+      "method": "GET",
+      "url": "{{ _.base }}/alimentos",
+      "metaSortKey": 2,
+      "body": {},
+      "headers": [],
+      "authentication": {},
+      "description": ""
+    },
+    {
+      "_id": "req_registro_invalido",
+      "_type": "request",
+      "parentId": "fld_auth",
+      "name": "Registro con cédula inválida → 400 por campo",
+      "method": "POST",
+      "url": "{{ _.base }}/autenticacion/registrar",
+      "metaSortKey": 3,
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"usuario\": \"a\",\n  \"contrasena\": \"12\",\n  \"nombre\": \"\",\n  \"cedula\": \"1711111111\"\n}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {},
+      "description": ""
+    },
+    {
+      "_id": "fld_crud",
+      "_type": "request_group",
+      "parentId": "wrk_vita",
+      "name": "2. CRUD alimentos",
+      "metaSortKey": 2
+    },
+    {
+      "_id": "req_categorias",
+      "_type": "request",
+      "parentId": "fld_crud",
+      "name": "Listar categorías (tabla relacionada) → 200",
+      "method": "GET",
+      "url": "{{ _.base }}/categorias",
+      "metaSortKey": 4,
+      "body": {},
+      "headers": [],
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token }}"
+      },
+      "description": ""
+    },
+    {
+      "_id": "req_listar",
+      "_type": "request",
+      "parentId": "fld_crud",
+      "name": "Listar con filtro y paginación → 200 + X-Total-Count",
+      "method": "GET",
+      "url": "{{ _.base }}/alimentos?busqueda=pollo&pagina=0&tamano=10",
+      "metaSortKey": 5,
+      "body": {},
+      "headers": [],
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token }}"
+      },
+      "description": ""
+    },
+    {
+      "_id": "req_obtener",
+      "_type": "request",
+      "parentId": "fld_crud",
+      "name": "Obtener por id → 200",
+      "method": "GET",
+      "url": "{{ _.base }}/alimentos/1",
+      "metaSortKey": 6,
+      "body": {},
+      "headers": [],
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token }}"
+      },
+      "description": ""
+    },
+    {
+      "_id": "req_obtener_404",
+      "_type": "request",
+      "parentId": "fld_crud",
+      "name": "Obtener inexistente → 404",
+      "method": "GET",
+      "url": "{{ _.base }}/alimentos/99999",
+      "metaSortKey": 7,
+      "body": {},
+      "headers": [],
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token }}"
+      },
+      "description": ""
+    },
+    {
+      "_id": "req_crear",
+      "_type": "request",
+      "parentId": "fld_crud",
+      "name": "Crear → 201 + Location",
+      "method": "POST",
+      "url": "{{ _.base }}/alimentos",
+      "metaSortKey": 8,
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"codigo\": \"ALI-700\",\n  \"nombre\": \"Mote cocido\",\n  \"categoriaId\": 2,\n  \"kcal\": 120,\n  \"proteina\": 2.8,\n  \"carbohidratos\": 25.5,\n  \"grasa\": 0.3,\n  \"precioReferencial\": 2.5\n}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token }}"
+      },
+      "description": ""
+    },
+    {
+      "_id": "req_crear_dup",
+      "_type": "request",
+      "parentId": "fld_crud",
+      "name": "Crear con código repetido → 409",
+      "method": "POST",
+      "url": "{{ _.base }}/alimentos",
+      "metaSortKey": 9,
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"codigo\": \"ALI-001\",\n  \"nombre\": \"Mote cocido\",\n  \"categoriaId\": 2,\n  \"kcal\": 120,\n  \"proteina\": 2.8,\n  \"carbohidratos\": 25.5,\n  \"grasa\": 0.3,\n  \"precioReferencial\": 2.5\n}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token }}"
+      },
+      "description": ""
+    },
+    {
+      "_id": "req_crear_invalido",
+      "_type": "request",
+      "parentId": "fld_crud",
+      "name": "Crear inválido → 400 con errores por campo",
+      "method": "POST",
+      "url": "{{ _.base }}/alimentos",
+      "metaSortKey": 10,
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"codigo\": \"X1\",\n  \"nombre\": \"\",\n  \"categoriaId\": null,\n  \"kcal\": -5,\n  \"proteina\": 60,\n  \"carbohidratos\": 50,\n  \"grasa\": 1,\n  \"precioReferencial\": 1.555\n}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token }}"
+      },
+      "description": ""
+    },
+    {
+      "_id": "req_actualizar",
+      "_type": "request",
+      "parentId": "fld_crud",
+      "name": "Actualizar → 200 (cambia el id por el creado)",
+      "method": "PUT",
+      "url": "{{ _.base }}/alimentos/30",
+      "metaSortKey": 11,
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"codigo\": \"ALI-700\",\n  \"nombre\": \"Mote cocido (editado)\",\n  \"categoriaId\": 2,\n  \"kcal\": 120,\n  \"proteina\": 2.8,\n  \"carbohidratos\": 25.5,\n  \"grasa\": 0.3,\n  \"precioReferencial\": 2.75\n}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token }}"
+      },
+      "description": ""
+    },
+    {
+      "_id": "req_eliminar",
+      "_type": "request",
+      "parentId": "fld_crud",
+      "name": "Eliminar → 204 (cambia el id por el creado)",
+      "method": "DELETE",
+      "url": "{{ _.base }}/alimentos/30",
+      "metaSortKey": 12,
+      "body": {},
+      "headers": [],
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token }}"
+      },
+      "description": ""
+    },
+    {
+      "_id": "req_eliminar_usado",
+      "_type": "request",
+      "parentId": "fld_crud",
+      "name": "Eliminar alimento usado en receta → 409",
+      "method": "DELETE",
+      "url": "{{ _.base }}/alimentos/1",
+      "metaSortKey": 13,
+      "body": {},
+      "headers": [],
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token }}"
+      },
+      "description": ""
+    },
+    {
+      "_id": "fld_otros",
+      "_type": "request_group",
+      "parentId": "wrk_vita",
+      "name": "3. Otras rutas de la app",
+      "metaSortKey": 3
+    },
+    {
+      "_id": "req_perfil",
+      "_type": "request",
+      "parentId": "fld_otros",
+      "name": "Perfil",
+      "method": "GET",
+      "url": "{{ _.base }}/perfil",
+      "metaSortKey": 14,
+      "body": {},
+      "headers": [],
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token }}"
+      },
+      "description": ""
+    },
+    {
+      "_id": "req_comida",
+      "_type": "request",
+      "parentId": "fld_otros",
+      "name": "Registrar comida (transacción cabecera + detalle) → 200",
+      "method": "POST",
+      "url": "{{ _.base }}/comidas",
+      "metaSortKey": 15,
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"fecha\": \"2026-12-11\",\n  \"claveRanura\": \"c4\",\n  \"nombre\": \"Media tarde\",\n  \"estimado\": false,\n  \"hora\": \"16:30\",\n  \"items\": [\n    {\n      \"nombre\": \"Manzana\",\n      \"gramos\": 150\n    }\n  ],\n  \"kcal\": 78,\n  \"proteina\": 0.4,\n  \"carbohidratos\": 21,\n  \"grasa\": 0.3\n}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token }}"
+      },
+      "description": ""
+    },
+    {
+      "_id": "req_comida_mala",
+      "_type": "request",
+      "parentId": "fld_otros",
+      "name": "Comida con gramos inválidos → 400",
+      "method": "POST",
+      "url": "{{ _.base }}/comidas",
+      "metaSortKey": 16,
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"fecha\": \"2026-12-11\",\n  \"claveRanura\": \"c9\",\n  \"nombre\": \"\",\n  \"estimado\": false,\n  \"hora\": \"25:99\",\n  \"items\": [\n    {\n      \"nombre\": \"Manzana\",\n      \"gramos\": 0\n    }\n  ]\n}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token }}"
+      },
+      "description": ""
+    },
+    {
+      "_id": "req_progreso",
+      "_type": "request",
+      "parentId": "fld_otros",
+      "name": "Resumen de progreso",
+      "method": "GET",
+      "url": "{{ _.base }}/progreso/resumen",
+      "metaSortKey": 17,
+      "body": {},
+      "headers": [],
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token }}"
+      },
+      "description": ""
+    },
+    {
+      "_id": "req_salud",
+      "_type": "request",
+      "parentId": "fld_otros",
+      "name": "Salud (pública)",
+      "method": "GET",
+      "url": "{{ _.base }}/salud",
+      "metaSortKey": 18,
+      "body": {},
+      "headers": [],
+      "authentication": {},
+      "description": ""
+    },
+    {
+      "_id": "fld_soap",
+      "_type": "request_group",
+      "parentId": "wrk_vita",
+      "name": "4. SOAP (sistema externo NutriRed)",
+      "metaSortKey": 4
+    },
+    {
+      "_id": "req_wsdl",
+      "_type": "request",
+      "parentId": "fld_soap",
+      "name": "WSDL",
+      "method": "GET",
+      "url": "{{ _.soap }}?wsdl",
+      "metaSortKey": 19,
+      "body": {},
+      "headers": [],
+      "authentication": {},
+      "description": ""
+    },
+    {
+      "_id": "req_soap_consultar",
+      "_type": "request",
+      "parentId": "fld_soap",
+      "name": "consultarAlimento ALI-001 → datos reales",
+      "method": "POST",
+      "url": "{{ _.soap }}",
+      "metaSortKey": 20,
+      "body": {
+        "mimeType": "text/xml",
+        "text": "<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:ali=\"http://vita.com/soap/alimentos\">\n  <soapenv:Header/>\n  <soapenv:Body>\n    <ali:consultarAlimento>\n      <codigo>ALI-001</codigo>\n    </ali:consultarAlimento>\n  </soapenv:Body>\n</soapenv:Envelope>"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "text/xml; charset=utf-8"
+        },
+        {
+          "name": "SOAPAction",
+          "value": "\"\""
+        }
+      ],
+      "authentication": {},
+      "description": ""
+    },
+    {
+      "_id": "req_soap_consultar_404",
+      "_type": "request",
+      "parentId": "fld_soap",
+      "name": "consultarAlimento inexistente → SOAP Fault NO_ENCONTRADO",
+      "method": "POST",
+      "url": "{{ _.soap }}",
+      "metaSortKey": 21,
+      "body": {
+        "mimeType": "text/xml",
+        "text": "<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:ali=\"http://vita.com/soap/alimentos\">\n  <soapenv:Header/>\n  <soapenv:Body>\n    <ali:consultarAlimento>\n      <codigo>ALI-999</codigo>\n    </ali:consultarAlimento>\n  </soapenv:Body>\n</soapenv:Envelope>"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "text/xml; charset=utf-8"
+        },
+        {
+          "name": "SOAPAction",
+          "value": "\"\""
+        }
+      ],
+      "authentication": {},
+      "description": ""
+    },
+    {
+      "_id": "req_soap_registrar",
+      "_type": "request",
+      "parentId": "fld_soap",
+      "name": "registrarAlimento → aparece en VITA con origen NUTRIRED",
+      "method": "POST",
+      "url": "{{ _.soap }}",
+      "metaSortKey": 22,
+      "body": {
+        "mimeType": "text/xml",
+        "text": "<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:ali=\"http://vita.com/soap/alimentos\">\n  <soapenv:Header/>\n  <soapenv:Body>\n    <ali:registrarAlimento>\n      <alimento>\n        <codigo>ALI-800</codigo>\n        <nombre>Chocho desamargado</nombre>\n        <categoria>LEG</categoria>\n        <kcal>151</kcal>\n        <proteina>11.6</proteina>\n        <carbohidratos>9.6</carbohidratos>\n        <grasa>9.6</grasa>\n        <precioReferencial>3.2</precioReferencial>\n      </alimento>\n    </ali:registrarAlimento>\n  </soapenv:Body>\n</soapenv:Envelope>"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "text/xml; charset=utf-8"
+        },
+        {
+          "name": "SOAPAction",
+          "value": "\"\""
+        }
+      ],
+      "authentication": {},
+      "description": ""
+    },
+    {
+      "_id": "req_soap_registrar_dup",
+      "_type": "request",
+      "parentId": "fld_soap",
+      "name": "registrarAlimento duplicado → SOAP Fault DUPLICADO",
+      "method": "POST",
+      "url": "{{ _.soap }}",
+      "metaSortKey": 23,
+      "body": {
+        "mimeType": "text/xml",
+        "text": "<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:ali=\"http://vita.com/soap/alimentos\">\n  <soapenv:Header/>\n  <soapenv:Body>\n    <ali:registrarAlimento>\n      <alimento>\n        <codigo>ALI-001</codigo>\n        <nombre>Pollo</nombre>\n        <categoria>PRO</categoria>\n        <kcal>165</kcal>\n        <proteina>31</proteina>\n        <carbohidratos>0</carbohidratos>\n        <grasa>3.6</grasa>\n        <precioReferencial>6.5</precioReferencial>\n      </alimento>\n    </ali:registrarAlimento>\n  </soapenv:Body>\n</soapenv:Envelope>"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "text/xml; charset=utf-8"
+        },
+        {
+          "name": "SOAPAction",
+          "value": "\"\""
+        }
+      ],
+      "authentication": {},
+      "description": ""
+    },
+    {
+      "_id": "req_soap_registrar_mal",
+      "_type": "request",
+      "parentId": "fld_soap",
+      "name": "registrarAlimento inválido → SOAP Fault VALIDACION",
+      "method": "POST",
+      "url": "{{ _.soap }}",
+      "metaSortKey": 24,
+      "body": {
+        "mimeType": "text/xml",
+        "text": "<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:ali=\"http://vita.com/soap/alimentos\">\n  <soapenv:Header/>\n  <soapenv:Body>\n    <ali:registrarAlimento>\n      <alimento>\n        <codigo>MAL</codigo>\n        <nombre>X</nombre>\n        <categoria>LEG</categoria>\n        <kcal>-1</kcal>\n        <proteina>80</proteina>\n        <carbohidratos>30</carbohidratos>\n        <grasa>9.6</grasa>\n        <precioReferencial>3.2</precioReferencial>\n      </alimento>\n    </ali:registrarAlimento>\n  </soapenv:Body>\n</soapenv:Envelope>"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "text/xml; charset=utf-8"
+        },
+        {
+          "name": "SOAPAction",
+          "value": "\"\""
+        }
+      ],
+      "authentication": {},
+      "description": ""
+    }
+  ]
+}
