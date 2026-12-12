@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>VITA · Informe del proyecto personal LP2</title>
+<style>
+  @page { size: A4; margin: 18mm 16mm 18mm 16mm; }
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", Arial, sans-serif; color: #1a271e; font-size: 10.5pt; line-height: 1.5; margin: 0; }
+  h1, h2, h3 { color: #174a33; line-height: 1.2; }
+  h2 { font-size: 16pt; margin: 0 0 8px; padding-bottom: 6px; border-bottom: 2px solid #b7e63a; }
+  h3 { font-size: 12pt; margin: 16px 0 6px; }
+  section { break-before: page; }
+  p { margin: 6px 0; }
+  code, pre { font-family: Consolas, "Courier New", monospace; font-size: 9pt; }
+  code { background: #eef1e6; padding: 1px 4px; border-radius: 3px; }
+  pre { background: #10251a; color: #e8f5d0; padding: 10px 12px; border-radius: 8px; white-space: pre-wrap; break-inside: avoid; }
+  table { width: 100%; border-collapse: collapse; margin: 8px 0; font-size: 9.5pt; break-inside: avoid; }
+  th { background: #21613f; color: #fff; text-align: left; padding: 6px 8px; }
+  td { padding: 5px 8px; border-bottom: 1px solid #dcd8c6; vertical-align: top; }
+  tr:nth-child(even) td { background: #f7f5ec; }
+  .ok { color: #21613f; font-weight: 700; }
+  ul { margin: 4px 0 8px; padding-left: 20px; }
+  .portada { height: 255mm; display: flex; flex-direction: column; justify-content: center; padding: 0 10mm;
+             background: linear-gradient(160deg, #10251a 0%, #174a33 55%, #21613f 100%); color: #fff; border-radius: 14px; }
+  .portada .logo { width: 64px; height: 64px; border-radius: 16px; background: #b7e63a; color: #10251a; font-size: 38px;
+                   font-weight: 800; display: grid; place-items: center; margin-bottom: 26px; }
+  .portada h1 { color: #fff; font-size: 54pt; margin: 0; letter-spacing: 2px; }
+  .portada .sub { font-size: 16pt; color: #d9f0a0; margin: 6px 0 40px; }
+  .portada .datos { font-size: 11pt; line-height: 1.9; color: #e9efe0; border-top: 1px solid rgba(255,255,255,.25); padding-top: 18px; }
+  .caja { background: #f4f8e8; border-left: 4px solid #7fb800; padding: 8px 12px; border-radius: 6px; margin: 8px 0; break-inside: avoid; }
+  .er { width: 100%; border: 1px solid #dcd8c6; border-radius: 8px; }
+  .dos { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+</style>
+</head>
+<body>
+
+<div class="portada">
+  <div class="logo">V</div>
+  <h1>VITA</h1>
+  <div class="sub">Aplicación de salud, nutrición y entrenamiento</div>
+  <div class="datos">
+    Proyecto personal · Lenguaje de Programación 2<br>
+    Estudiante: Juan Arequipa<br>
+    Back: Java 21 · Spring Boot 3.4 &nbsp;|&nbsp; Front: React 19 + Vite + TypeScript &nbsp;|&nbsp; Base de datos: PostgreSQL<br>
+    Integración: SOAP (JAX-WS) con el sistema externo simulado NutriRed<br>
+    Diciembre de 2026
+  </div>
+</div>
+
+<section>
+  <h2>1. Descripción del proyecto</h2>
+  <p><b>VITA</b> es una aplicación web personal para llevar un déficit calórico y una rutina de entrenamiento de lunes a viernes.
+  Registra comidas (a mano, con recetas o estimando con IA desde una foto), administra un catálogo de alimentos,
+  muestra el programa de entreno con sus series y cargas, y grafica la evolución del peso hacia la meta.</p>
+
+  <h3>Funcionalidades</h3>
+  <table>
+    <tr><th>Sección</th><th>Qué hace</th></tr>
+    <tr><td>Acceso</td><td>Inicio de sesión y registro con JWT; la cédula ecuatoriana se valida con el algoritmo módulo 10 en el front y en el back.</td></tr>
+    <tr><td>Inicio</td><td>Resumen del día: calorías, proteína, agua y la rutina de hoy.</td></tr>
+    <tr><td>Nutrición</td><td>Registro de comidas por ranura (desayuno a cena), recetas ecuatorianas y escaneo por foto con Gemini.</td></tr>
+    <tr><td><b>Alimentos</b></td><td><b>CRUD principal</b>: listar con búsqueda, filtro por categoría y paginación; crear, editar y eliminar.</td></tr>
+    <tr><td>Entreno</td><td>Programa L–V con ejercicios, sustituciones y registro de series.</td></tr>
+    <tr><td>Progreso</td><td>Peso actual, distancia a la meta, gráfico de tendencia y evolución de cargas.</td></tr>
+  </table>
+
+  <h3>Estructura del repositorio</h3>
+<pre>VITA/
+├── servidor/            Back Spring Boot (REST :8080, SOAP :8081)
+├── interfaz/            Front React + Vite + TypeScript (:5180)
+├── simulador-nutrired/  Sistema externo que consume el SOAP (:5190)
+├── base-de-datos/       crear-base.sql, bd.sql, consultas.sql
+├── docs/                Modelo ER, colección de Insomnia, este informe
+├── README.md            Cómo ejecutar cada parte
+└── IA.md                Uso de inteligencia artificial</pre>
+</section>
+
+<section>
+  <h2>2. Arquitectura del servidor</h2>
+  <p>Organización modular por funcionalidad (<code>com.vita.&lt;módulo&gt;</code>) y por capas dentro de cada módulo:
+  <b>Controlador delgado → Servicio (interfaz inyectada por constructor) → Repositorio</b>, con DTO de entrada y salida.</p>
+
+  <table>
+    <tr><th>Paquete del módulo <code>alimento</code></th><th>Responsabilidad</th></tr>
+    <tr><td><code>controlador</code></td><td><code>ControladorAlimento</code>: solo recibe la petición, valida con <code>@Valid</code> y delega.</td></tr>
+    <tr><td><code>servicio</code></td><td><code>ServicioAlimento</code> (interfaz) e <code>ServicioAlimentoImpl</code>: reglas de negocio (categoría existente, código único).</td></tr>
+    <tr><td><code>repositorio</code></td><td><code>RepositorioAlimento</code> (interfaz) y <code>JdbcRepositorioAlimento</code>: JDBC con <code>PreparedStatement</code>.</td></tr>
+    <tr><td><code>datos</code> / <code>mapeador</code></td><td>DTO (<code>SolicitudAlimento</code>, <code>RespuestaAlimento</code>) y su conversión al modelo.</td></tr>
+    <tr><td><code>excepcion</code></td><td><code>ExcepcionAlimentoNoEncontrado</code> → 404.</td></tr>
+    <tr><td><code>soap</code></td><td><code>ServicioSoapAlimentos</code> (<code>@WebService</code>) y <code>PublicadorSoap</code>.</td></tr>
+  </table>
+
+  <h3>Principios SOLID aplicados</h3>
+  <ul>
+    <li><b>S</b> — cada clase tiene una sola razón de cambio: el controlador no tiene lógica, el repositorio no tiene reglas.</li>
+    <li><b>O</b> — el análisis por foto se extiende con un proveedor nuevo (Gemini o Claude) sin tocar el controlador; se elige con <code>IA_PROVEEDOR</code>.</li>
+    <li><b>L</b> — cualquier implementación de <code>RepositorioAlimento</code> o <code>ServicioAnalisisFoto</code> sustituye a otra.</li>
+    <li><b>I</b> — interfaces pequeñas por módulo (<code>ServicioAlimento</code>, <code>ServicioComidas</code>, <code>ServicioProgreso</code>…).</li>
+    <li><b>D</b> — los controladores dependen de interfaces, inyectadas por constructor.</li>
+  </ul>
+
+  <h3>Seguridad</h3>
+  <ul>
+    <li><code>FiltroJwt</code> protege todas las rutas <code>/api/v1/*</code> salvo acceso y salud; sin token responde <b>401</b> con <code>ErrorApi</code>.</li>
+    <li>Contraseñas guardadas como hash PBKDF2; nunca en texto plano.</li>
+    <li>Secretos (<code>JWT_SECRETO</code>, <code>ADMIN_CONTRASENA</code>, clave de BD, <code>GEMINI_API_KEY</code>) en variables de entorno
+        cargadas desde <code>servidor/.env</code>, que está en <code>.gitignore</code>. En Git solo va <code>.env.ejemplo</code> con los valores vacíos.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>3. API REST</h2>
+  <p>Todas las rutas usan el prefijo <code>/api/v1</code>, nombres en plural y JWT en la cabecera <code>Authorization: Bearer</code>.</p>
+  <table>
+    <tr><th>Método</th><th>Ruta</th><th>Respuestas</th></tr>
+    <tr><td>POST</td><td><code>/autenticacion/iniciar-sesion</code></td><td>200 + token · 401</td></tr>
+    <tr><td>POST</td><td><code>/autenticacion/registrar</code></td><td>200 · 400 · 409</td></tr>
+    <tr><td>GET</td><td><code>/alimentos?busqueda=&amp;categoriaId=&amp;pagina=&amp;tamano=</code></td><td>200 + cabecera <code>X-Total-Count</code></td></tr>
+    <tr><td>GET</td><td><code>/alimentos/{id}</code></td><td>200 · 404</td></tr>
+    <tr><td>POST</td><td><code>/alimentos</code></td><td><b>201 + Location</b> · 400 · 409</td></tr>
+    <tr><td>PUT</td><td><code>/alimentos/{id}</code></td><td>200 · 400 · 404 · 409</td></tr>
+    <tr><td>DELETE</td><td><code>/alimentos/{id}</code></td><td><b>204</b> · 404 · 409 (si lo usa una receta)</td></tr>
+    <tr><td>GET</td><td><code>/categorias</code></td><td>200 (tabla relacionada para el select y el filtro)</td></tr>
+    <tr><td>POST</td><td><code>/comidas</code></td><td>Cabecera + detalle en una transacción JDBC</td></tr>
+    <tr><td>POST</td><td><code>/foto/analizar</code></td><td>200 · 503 si la IA no está disponible</td></tr>
+  </table>
+
+  <h3>Formato único de error (<code>ErrorApi</code> + <code>@RestControllerAdvice</code>)</h3>
+<pre>{ "estado": 400, "error": "Bad Request", "mensaje": "Revisa los datos marcados",
+  "ruta": "/api/v1/alimentos",
+  "errores": { "codigo": "Usa el formato ALI-000 (3 a 6 dígitos)",
+               "precioReferencial": "Máximo dos decimales" } }</pre>
+
+  <h3>Tres barreras de validación</h3>
+  <table>
+    <tr><th>Barrera</th><th>Cómo</th><th>Qué ve el usuario</th></tr>
+    <tr><td>1. Front</td><td>React Hook Form + Zod</td><td>Mensaje debajo de cada campo; botón Guardar deshabilitado.</td></tr>
+    <tr><td>2. Back</td><td>Bean Validation con <code>@Valid</code> y <code>@Validated</code></td><td>400 con un error por campo que el front pinta en su input.</td></tr>
+    <tr><td>3. Base de datos</td><td><code>UNIQUE</code>, <code>CHECK</code>, <code>FOREIGN KEY</code></td><td>409 (REST) o SOAP Fault, con el campo afectado.</td></tr>
+  </table>
+  <div class="caja">Ejemplo verificado: crear un alimento con el código <code>ALI-001</code> (ya existe) devuelve 409 y el mensaje
+  "Ya existe un alimento con el código ALI-001" aparece debajo del campo Código.</div>
+</section>
+
+<section>
+  <h2>4. Integración SOAP con NutriRed</h2>
+  <p>El servidor publica un <code>@WebService</code> con <code>Endpoint.publish</code> en
+  <code>http://localhost:8081/soap/alimentos</code> (WSDL en <code>?wsdl</code>). Las dos operaciones usan el <b>mismo</b>
+  <code>ServicioAlimento</code> que el REST, así que las reglas de validación son idénticas.</p>
+  <table>
+    <tr><th>Operación</th><th>Entrada</th><th>Resultado</th></tr>
+    <tr><td><code>consultarAlimento</code></td><td>código (ej. <code>ALI-001</code>)</td><td>Datos reales del alimento · Fault <code>NO_ENCONTRADO</code></td></tr>
+    <tr><td><code>registrarAlimento</code></td><td>alimento completo</td><td>Se guarda con <code>origen = NUTRIRED</code> y aparece en VITA · Faults <code>VALIDACION</code> / <code>DUPLICADO</code></td></tr>
+  </table>
+  <p><b>Simulador NutriRed</b> (<code>simulador-nutrired/</code>, puerto 5190): otra aplicación con nombre, puerto y estilo propios.
+  Arma los sobres SOAP a mano, los envía con <code>Content-Type: text/xml</code>, muestra la petición y la respuesta XML,
+  y marca cada campo cuando VITA responde un SOAP Fault.</p>
+<pre>&lt;soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/"
+                  xmlns:ali="http://vita.com/soap/alimentos"&gt;
+  &lt;soapenv:Body&gt;
+    &lt;ali:consultarAlimento&gt;&lt;codigo&gt;ALI-001&lt;/codigo&gt;&lt;/ali:consultarAlimento&gt;
+  &lt;/soapenv:Body&gt;
+&lt;/soapenv:Envelope&gt;</pre>
+  <div class="caja">Verificado de punta a punta: un alimento registrado desde NutriRed aparece en la pantalla Alimentos de VITA con el sello <b>NutriRed</b>.</div>
+</section>
+
+<section>
+  <h2>5. Base de datos</h2>
+  <ul>
+    <li><code>crear-base.sql</code> crea el usuario <code>vita</code> y la base <code>vitadb</code>; <code>bd.sql</code> crea el esquema desde cero con semilla.</li>
+    <li>18 tablas con <code>BIGINT GENERATED ALWAYS AS IDENTITY</code>, <code>REFERENCES</code>, <code>NOT NULL</code>, <code>UNIQUE</code> y <code>CHECK</code>.</li>
+    <li>Dinero en <code>NUMERIC(10,2)</code>, nombres en <code>snake_case</code>, índices (por ejemplo <code>lower(nombre)</code> para la búsqueda).</li>
+    <li>Semilla con 5 o más filas en cada tabla (29 alimentos, 8 categorías, 5 usuarios…).</li>
+    <li>Transacción: el registro de una comida guarda cabecera y detalle con <code>setAutoCommit(false)</code>, <code>commit</code> y <code>rollback</code>.</li>
+  </ul>
+  <h3>Modelo entidad-relación</h3>
+  <img class="er" src="modelo-er.svg" alt="Modelo entidad-relación de VITA">
+</section>
+
+<section>
+  <h2>6. Interfaz</h2>
+  <ul>
+    <li>React Router con cinco secciones y barra inferior en celular o Dock animado en escritorio.</li>
+    <li>Formularios con React Hook Form + Zod; los errores del servidor se asignan al campo correspondiente.</li>
+    <li>Animaciones de <b>React Bits</b> instaladas como código fuente: Aurora, SplitText, BlurText, RotatingText, ShinyText,
+        GradientText, DecryptedText, CountUp, SpotlightCard, GlareHover, StarBorder, ClickSpark, Magnet y Dock.
+        Todas respetan la preferencia "reducir movimiento" del sistema.</li>
+    <li>Escaneo de comida por foto: la imagen se reduce a 1024 px antes de enviarla y Gemini (<code>gemini-flash-lite-latest</code>)
+        responde en unos 3 segundos. La foto no se guarda y el usuario corrige gramos antes de registrar.</li>
+  </ul>
+
+  <h2 style="margin-top:22px">7. Cómo ejecutar</h2>
+<pre>psql -U postgres -h localhost -f base-de-datos/crear-base.sql
+psql -U vita -h localhost -d vitadb -f base-de-datos/bd.sql
+
+Copy-Item servidor/.env.ejemplo servidor/.env     # completar las claves
+cd servidor; mvn spring-boot:run                  # REST :8080 · SOAP :8081
+
+cd interfaz; npm install; npm run dev             # http://localhost:5180
+cd simulador-nutrired; npm install; npm run dev   # http://localhost:5190</pre>
+  <p>Pruebas de la API: importar <code>docs/insomnia-vita.json</code> (25 peticiones REST y SOAP, casos correctos y de error).</p>
+</section>
+
+<section>
+  <h2>8. Uso de inteligencia artificial</h2>
+  <p>El detalle completo está en <code>IA.md</code>. Resumen:</p>
+  <ul>
+    <li><b>Herramienta:</b> Claude Code (Claude Opus 5.5) para generar y refactorizar código, scripts SQL y documentación, y para probar la app.</li>
+    <li><b>En la app:</b> Google Gemini (plan gratuito) estima alimentos y porciones a partir de una foto.</li>
+  </ul>
+  <h3>Errores de la IA detectados y corregidos</h3>
+  <table>
+    <tr><th>Problema</th><th>Corrección</th></tr>
+    <tr><td>403 al iniciar sesión: la interfaz usaba el puerto 5173, ocupado por otro proyecto.</td><td>Puerto 5180 con <code>strictPort</code> y CORS actualizado.</td></tr>
+    <tr><td><code>INSERT</code> dentro de una transacción <code>readOnly</code> (500 en el perfil).</td><td>Quitar <code>readOnly</code> en ese método.</td></tr>
+    <tr><td>SOAP Fault vacío: JAXB no se cargaba en los hilos del servidor SOAP.</td><td>Executor propio con el cargador de clases de la aplicación.</td></tr>
+    <tr><td>Script de traducción al español que rompió los <code>import</code>.</td><td>Restaurar respaldo y repetir sin tocar los imports.</td></tr>
+    <tr><td>Pantallas en blanco: animaciones que dependían del scroll.</td><td>Animaciones al montar que siempre terminan visibles.</td></tr>
+    <tr><td>Análisis de foto de 1–2 minutos (modelo que "razona").</td><td>Modelo <code>flash-lite</code> y foto reducida: ~3 segundos.</td></tr>
+  </table>
+
+  <h2 style="margin-top:22px">9. Conclusión</h2>
+  <div class="caja"><i>(Sección a redactar por el estudiante con sus propias palabras: qué aprendió, qué fue lo más difícil y qué mejoraría.)</i></div>
+</section>
+
+</body>
+</html>
