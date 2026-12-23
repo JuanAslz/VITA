@@ -25,7 +25,14 @@ public final class TraductorErroresBd {
             Map.entry("uq_usuario_app_usuario", new String[]{"usuario", "Ese usuario ya existe"}),
             Map.entry("uq_usuario_app_cedula", new String[]{"cedula", "Ya existe una cuenta con esa cédula"}),
             Map.entry("ck_registro_comida_item_gramos", new String[]{"items", "Cada alimento debe tener entre 1 y 5000 g"}),
-            Map.entry("uq_registro_peso_usuario_fecha", new String[]{"fecha", "Ya registraste un peso ese día"}));
+            Map.entry("uq_registro_peso_usuario_fecha", new String[]{"fecha", "Ya registraste un peso ese día"}),
+            Map.entry("uq_cita_codigo", new String[]{"codigo", "Ya existe una cita con ese código"}),
+            Map.entry("uq_cita_odontologo_agenda", new String[]{"fechaHora", "El odontólogo ya tiene una cita agendada en esa fecha y hora"}),
+            Map.entry("fk_cita_odontologo", new String[]{"odontologoId", "El odontólogo no existe"}),
+            Map.entry("ck_cita_codigo", new String[]{"codigo", "Usa el formato CIT-0001"}),
+            Map.entry("ck_cita_cedula", new String[]{"cedula", "La cédula debe tener 10 dígitos"}),
+            Map.entry("ck_cita_duracion", new String[]{"duracionMin", "La duración debe estar entre 15 y 120 minutos"}),
+            Map.entry("ck_cita_estado", new String[]{"estado", "Debe ser AGENDADA, ATENDIDA o CANCELADA"}));
 
     public static ExcepcionConflicto traducir(SQLException e) {
         String estado = e.getSQLState();

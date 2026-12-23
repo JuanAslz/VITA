@@ -19,7 +19,7 @@ import java.util.Map;
 
 /**
  * Manejador global: toda excepción sale como {@link ErrorApi} con el código HTTP correcto.
- *  400 datos inválidos (con errores por campo) · 401 sin sesión · 404 no existe · 409 duplicado o regla violada.
+ *  400 datos inválidos (con errores por campo) · 401 sin sesión · 403 sin permiso · 404 no existe · 409 duplicado o regla violada.
  */
 @RestControllerAdvice
 public class ManejadorGlobalExcepciones {
@@ -62,6 +62,12 @@ public class ManejadorGlobalExcepciones {
     @ExceptionHandler(ExcepcionNoAutorizado.class)
     public ResponseEntity<ErrorApi> noAutorizado(ExcepcionNoAutorizado ex, HttpServletRequest req) {
         return respuesta(HttpStatus.UNAUTHORIZED, ex.getMessage(), req, Map.of());
+    }
+
+    /** Autenticado pero sin el rol necesario. */
+    @ExceptionHandler(ExcepcionProhibido.class)
+    public ResponseEntity<ErrorApi> prohibido(ExcepcionProhibido ex, HttpServletRequest req) {
+        return respuesta(HttpStatus.FORBIDDEN, ex.getMessage(), req, Map.of());
     }
 
     @ExceptionHandler(ExcepcionNoEncontrado.class)
