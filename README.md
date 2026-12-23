@@ -1,6 +1,9 @@
 # VITA
 
 Aplicación de salud y entrenamiento: nutrición, catálogo de alimentos, entreno de lunes a viernes, agua y progreso.
+
+> **Examen supletorio LP2:** el módulo nuevo de citas (consultorio odontológico) está documentado en [modulo-citas/README.md](modulo-citas/README.md).
+
 Proyecto personal de **Lenguaje de Programación 2**. Todo el código, carpetas, tablas y comentarios están en español.
 
 ```

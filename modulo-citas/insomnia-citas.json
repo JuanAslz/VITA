@@ -1,0 +1,421 @@
+{
+  "_type": "export",
+  "__export_format": 4,
+  "__export_date": "2026-12-23T00:00:00.000Z",
+  "__export_source": "insomnia.desktop.app",
+  "resources": [
+    {
+      "_id": "wrk_citas",
+      "_type": "workspace",
+      "name": "Citas · Consultorio odontológico (LP2)",
+      "scope": "collection"
+    },
+    {
+      "_id": "env_citas",
+      "_type": "environment",
+      "parentId": "wrk_citas",
+      "name": "Base",
+      "data": {
+        "base": "http://localhost:8080/api/v1",
+        "soap": "http://localhost:8081/soap/citas",
+        "admin_usuario": "juan",
+        "admin_contrasena": "escribe-aqui-ADMIN_CONTRASENA-del-.env",
+        "token_admin": "{% response 'body', 'cit_login_admin', 'b64::JC50b2tlbg==::46b', 'when-expired', 60 %}",
+        "token_recepcion": "{% response 'body', 'cit_login_recepcion', 'b64::JC50b2tlbg==::46b', 'when-expired', 60 %}",
+        "id_creada": 6
+      }
+    },
+    {
+      "_id": "f1",
+      "_type": "request_group",
+      "parentId": "wrk_citas",
+      "name": "1. Iniciar sesión (ejecutar primero)",
+      "metaSortKey": 0
+    },
+    {
+      "_id": "cit_login_admin",
+      "_type": "request",
+      "parentId": "f1",
+      "name": "Administrador (ADMIN)",
+      "method": "POST",
+      "url": "{{ _.base }}/autenticacion/iniciar-sesion",
+      "metaSortKey": 1,
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"usuario\": \"{{ _.admin_usuario }}\",\n  \"contrasena\": \"{{ _.admin_contrasena }}\"\n}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {}
+    },
+    {
+      "_id": "cit_login_recepcion",
+      "_type": "request",
+      "parentId": "f1",
+      "name": "Recepción (USUARIO)",
+      "method": "POST",
+      "url": "{{ _.base }}/autenticacion/iniciar-sesion",
+      "metaSortKey": 2,
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"usuario\": \"recepcion\",\n  \"contrasena\": \"Recepcion2027\"\n}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {}
+    },
+    {
+      "_id": "f2",
+      "_type": "request_group",
+      "parentId": "wrk_citas",
+      "name": "2. CRUD de citas",
+      "metaSortKey": 3
+    },
+    {
+      "_id": "c_odo",
+      "_type": "request",
+      "parentId": "f2",
+      "name": "Listar odontólogos → 200",
+      "method": "GET",
+      "url": "{{ _.base }}/odontologos",
+      "metaSortKey": 4,
+      "body": {},
+      "headers": [],
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token_recepcion }}"
+      }
+    },
+    {
+      "_id": "c_lis",
+      "_type": "request",
+      "parentId": "f2",
+      "name": "Listar citas → 200",
+      "method": "GET",
+      "url": "{{ _.base }}/citas",
+      "metaSortKey": 5,
+      "body": {},
+      "headers": [],
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token_recepcion }}"
+      }
+    },
+    {
+      "_id": "c_id",
+      "_type": "request",
+      "parentId": "f2",
+      "name": "Buscar por id → 200",
+      "method": "GET",
+      "url": "{{ _.base }}/citas/1",
+      "metaSortKey": 6,
+      "body": {},
+      "headers": [],
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token_recepcion }}"
+      }
+    },
+    {
+      "_id": "c_cre",
+      "_type": "request",
+      "parentId": "f2",
+      "name": "Crear → 201 + Location (copia el id en id_creada)",
+      "method": "POST",
+      "url": "{{ _.base }}/citas",
+      "metaSortKey": 7,
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"codigo\": \"CIT-0100\",\n  \"pacienteNombre\": \"Andrea Paredes\",\n  \"cedula\": \"1723456789\",\n  \"fechaHora\": \"2027-03-01T10:00\",\n  \"duracionMin\": 30,\n  \"estado\": \"AGENDADA\",\n  \"odontologoId\": 1\n}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token_recepcion }}"
+      }
+    },
+    {
+      "_id": "c_edi",
+      "_type": "request",
+      "parentId": "f2",
+      "name": "Editar → 200",
+      "method": "PUT",
+      "url": "{{ _.base }}/citas/{{ _.id_creada }}",
+      "metaSortKey": 8,
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"codigo\": \"CIT-0100\",\n  \"pacienteNombre\": \"Andrea Paredes\",\n  \"cedula\": \"1723456789\",\n  \"fechaHora\": \"2027-03-01T10:00\",\n  \"duracionMin\": 45,\n  \"estado\": \"AGENDADA\",\n  \"odontologoId\": 1\n}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token_recepcion }}"
+      }
+    },
+    {
+      "_id": "c_eli",
+      "_type": "request",
+      "parentId": "f2",
+      "name": "Eliminar como administrador → 204",
+      "method": "DELETE",
+      "url": "{{ _.base }}/citas/{{ _.id_creada }}",
+      "metaSortKey": 9,
+      "body": {},
+      "headers": [],
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token_admin }}"
+      }
+    },
+    {
+      "_id": "f3",
+      "_type": "request_group",
+      "parentId": "wrk_citas",
+      "name": "3. Casos inválidos",
+      "metaSortKey": 10
+    },
+    {
+      "_id": "e_400a",
+      "_type": "request",
+      "parentId": "f3",
+      "name": "Campos vacíos → 400 por campo",
+      "method": "POST",
+      "url": "{{ _.base }}/citas",
+      "metaSortKey": 11,
+      "body": {
+        "mimeType": "application/json",
+        "text": "{}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token_recepcion }}"
+      }
+    },
+    {
+      "_id": "e_400b",
+      "_type": "request",
+      "parentId": "f3",
+      "name": "Datos fuera de rango → 400 por campo",
+      "method": "POST",
+      "url": "{{ _.base }}/citas",
+      "metaSortKey": 12,
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"codigo\": \"X1\",\n  \"pacienteNombre\": \"A\",\n  \"cedula\": \"123\",\n  \"fechaHora\": \"2027-03-01T10:00\",\n  \"duracionMin\": 200,\n  \"estado\": \"OTRO\",\n  \"odontologoId\": 1\n}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token_recepcion }}"
+      }
+    },
+    {
+      "_id": "e_401",
+      "_type": "request",
+      "parentId": "f3",
+      "name": "Sin token → 401",
+      "method": "GET",
+      "url": "{{ _.base }}/citas",
+      "metaSortKey": 13,
+      "body": {},
+      "headers": [],
+      "authentication": {}
+    },
+    {
+      "_id": "e_403",
+      "_type": "request",
+      "parentId": "f3",
+      "name": "Eliminar como recepción → 403",
+      "method": "DELETE",
+      "url": "{{ _.base }}/citas/1",
+      "metaSortKey": 14,
+      "body": {},
+      "headers": [],
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token_recepcion }}"
+      }
+    },
+    {
+      "_id": "e_404",
+      "_type": "request",
+      "parentId": "f3",
+      "name": "Id inexistente → 404",
+      "method": "GET",
+      "url": "{{ _.base }}/citas/99999",
+      "metaSortKey": 15,
+      "body": {},
+      "headers": [],
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token_recepcion }}"
+      }
+    },
+    {
+      "_id": "e_409a",
+      "_type": "request",
+      "parentId": "f3",
+      "name": "Mismo odontólogo, fecha y hora (regla) → 409",
+      "method": "POST",
+      "url": "{{ _.base }}/citas",
+      "metaSortKey": 16,
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"codigo\": \"CIT-0101\",\n  \"pacienteNombre\": \"Andrea Paredes\",\n  \"cedula\": \"1723456789\",\n  \"fechaHora\": \"2027-02-15T09:00\",\n  \"duracionMin\": 30,\n  \"estado\": \"AGENDADA\",\n  \"odontologoId\": 1\n}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token_recepcion }}"
+      }
+    },
+    {
+      "_id": "e_409b",
+      "_type": "request",
+      "parentId": "f3",
+      "name": "Código repetido (UNIQUE) → 409",
+      "method": "POST",
+      "url": "{{ _.base }}/citas",
+      "metaSortKey": 17,
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"codigo\": \"CIT-0001\",\n  \"pacienteNombre\": \"Andrea Paredes\",\n  \"cedula\": \"1723456789\",\n  \"fechaHora\": \"2027-03-05T10:00\",\n  \"duracionMin\": 30,\n  \"estado\": \"AGENDADA\",\n  \"odontologoId\": 1\n}"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "application/json"
+        }
+      ],
+      "authentication": {
+        "type": "bearer",
+        "token": "{{ _.token_recepcion }}"
+      }
+    },
+    {
+      "_id": "f4",
+      "_type": "request_group",
+      "parentId": "wrk_citas",
+      "name": "4. SOAP",
+      "metaSortKey": 18
+    },
+    {
+      "_id": "s_wsdl",
+      "_type": "request",
+      "parentId": "f4",
+      "name": "WSDL",
+      "method": "GET",
+      "url": "{{ _.soap }}?wsdl",
+      "metaSortKey": 19,
+      "body": {},
+      "headers": [],
+      "authentication": {}
+    },
+    {
+      "_id": "s_ok",
+      "_type": "request",
+      "parentId": "f4",
+      "name": "consultarCitaPorCodigo CIT-0001 → datos reales",
+      "method": "POST",
+      "url": "{{ _.soap }}",
+      "metaSortKey": 20,
+      "body": {
+        "mimeType": "text/xml",
+        "text": "<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:cit=\"http://vita.com/soap/citas\">\n  <soapenv:Header/>\n  <soapenv:Body>\n    <cit:consultarCitaPorCodigo>\n      <codigo>CIT-0001</codigo>\n    </cit:consultarCitaPorCodigo>\n  </soapenv:Body>\n</soapenv:Envelope>"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "text/xml; charset=utf-8"
+        },
+        {
+          "name": "SOAPAction",
+          "value": "\"\""
+        }
+      ],
+      "authentication": {}
+    },
+    {
+      "_id": "s_no",
+      "_type": "request",
+      "parentId": "f4",
+      "name": "consultarCitaPorCodigo CIT-9999 → SOAP Fault",
+      "method": "POST",
+      "url": "{{ _.soap }}",
+      "metaSortKey": 21,
+      "body": {
+        "mimeType": "text/xml",
+        "text": "<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:cit=\"http://vita.com/soap/citas\">\n  <soapenv:Header/>\n  <soapenv:Body>\n    <cit:consultarCitaPorCodigo>\n      <codigo>CIT-9999</codigo>\n    </cit:consultarCitaPorCodigo>\n  </soapenv:Body>\n</soapenv:Envelope>"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "text/xml; charset=utf-8"
+        },
+        {
+          "name": "SOAPAction",
+          "value": "\"\""
+        }
+      ],
+      "authentication": {}
+    },
+    {
+      "_id": "s_va",
+      "_type": "request",
+      "parentId": "f4",
+      "name": "Código vacío → SOAP Fault",
+      "method": "POST",
+      "url": "{{ _.soap }}",
+      "metaSortKey": 22,
+      "body": {
+        "mimeType": "text/xml",
+        "text": "<soapenv:Envelope xmlns:soapenv=\"http://schemas.xmlsoap.org/soap/envelope/\" xmlns:cit=\"http://vita.com/soap/citas\">\n  <soapenv:Header/>\n  <soapenv:Body>\n    <cit:consultarCitaPorCodigo>\n      <codigo></codigo>\n    </cit:consultarCitaPorCodigo>\n  </soapenv:Body>\n</soapenv:Envelope>"
+      },
+      "headers": [
+        {
+          "name": "Content-Type",
+          "value": "text/xml; charset=utf-8"
+        },
+        {
+          "name": "SOAPAction",
+          "value": "\"\""
+        }
+      ],
+      "authentication": {}
+    }
+  ]
+}

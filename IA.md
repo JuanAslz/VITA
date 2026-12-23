@@ -1,8 +1,84 @@
-# Uso de inteligencia artificial en VITA
+# Declaración de uso de inteligencia artificial
+
+Este archivo tiene dos partes: el **examen supletorio** (módulo de citas) y, al final, el **proyecto base** VITA.
+
+> Los apartados marcados con ✍️ los completa el estudiante, porque solo él sabe qué cambió y qué escribió a mano.
+
+# Parte A · Examen supletorio: módulo de citas
+
+## 1. Herramientas usadas y su versión
+
+| Herramienta | Versión |
+|---|---|
+| Claude Code (aplicación de escritorio de Claude) | Modelo Claude Opus 5.6 (`claude-opus-5-6`) |
+
+## 2. Para qué se usó
+
+- Leer la actividad y la rúbrica y ubicar el tema asignado (Tema 1, citas).
+- Generar el módulo: base de datos, back REST, seguridad por rol, SOAP y front.
+- Generar las colecciones de Insomnia y SoapUI, el README del módulo, el informe en PDF y el borrador de esta declaración.
+- Ejecutar pruebas automáticas contra el sistema levantado.
+
+## 3. Prompts principales (copiados tal como se escribieron)
+
+1. > quiero que hagas lo que esta en la en la actividad y lo que pide la rubrica tal cual para asegurar los 10 puntos y poder pasar, mi nombre Juan Arequipa ahi esta mi tema y demas para hacer la actividad
+
+   (Con los dos PDF adjuntos: la rúbrica y el documento del examen.)
+
+2. > al final me das un pdf bien chevere que sea profesional con el link del poryecto subido en git pata que mi profe pueda ver
+
+## 4. Partes asistidas por IA
+
+Todo el código del módulo fue generado por la IA a partir del prompt 1:
+
+- `modulo-citas/bd.sql` y `usuario-prueba.sql`.
+- Paquete `com.vita.cita` completo (entidades, repositorios, servicio, controlador, DTO y SOAP).
+- `@SoloAdministrador`, `InterceptorRol`, `ExcepcionProhibido` y las nuevas entradas de `TraductorErroresBd`.
+- Pantalla y formulario en `interfaz/src/funcionalidades/citas/`.
+
+El inicio de sesión con JWT, `ErrorApi` y los componentes `Campo` y `Hoja` ya existían en el proyecto base.
+
+## 5. Qué modificó el estudiante del código generado ✍️
+
+*Pendiente: describir al menos un cambio propio.*
+
+- Archivo:
+- Antes:
+- Después:
+- Por qué:
+
+## 6. Cómo se verificó
+
+Pruebas ejecutadas por la IA con el sistema levantado (PostgreSQL, back y front):
+
+- **psql:** `bd.sql` corre dos veces seguidas sin errores, y cada restricción (UNIQUE, CHECK, FK, NOT NULL) rechaza un dato inválido.
+- **REST:** 43 comprobaciones con éxito: 200, 201 + Location, 204, 400 por campo, 401 en las seis rutas, 403, 404 y 409.
+- **Regla de negocio:** 12 peticiones simultáneas para el mismo horario crean una sola cita y las otras 11 reciben 409.
+- **SOAP:** WSDL visible, código existente, inexistente y vacío.
+- **Front en Chrome:** 17 comprobaciones de crear, editar, eliminar, mensajes por campo y errores 400, 401, 403 y 409.
+
+Verificación del estudiante en Insomnia y SoapUI ✍️: *pendiente (qué peticiones ejecutó y qué obtuvo).*
+
+## 7. Errores o limitaciones de la IA
+
+**Mensaje 409 que no desaparecía.** En la primera versión del formulario, si había un choque de horario y se cambiaba el
+odontólogo, el mensaje de error seguía debajo de la fecha aunque el conflicto ya no existiera. Lo encontró la propia IA
+al probar el formulario. Se corrigió en `FormularioCita.tsx` con `deps: ['fechaHora']`, que vuelve a validar la fecha
+cuando cambia el odontólogo o el estado.
+
+Error o limitación detectada por el estudiante ✍️: *pendiente.*
+
+## 8. Qué decidió y escribió el estudiante sin IA ✍️
+
+*Pendiente.*
+
+---
+
+# Parte B · Proyecto base VITA
 
 > Las secciones marcadas con ✍️ las completa el estudiante: solo él sabe qué cambió a mano y qué escribió sin IA.
 
-## 1. Herramientas y versión
+### 1. Herramientas y versión
 
 | Herramienta | Versión / modelo | Para qué se usó |
 |---|---|---|
@@ -10,7 +86,7 @@
 | Claude (chat) | — | Primer prototipo de la idea ("Vida Sana") antes de pasar a Java + React |
 | React Bits | reactbits.dev (registro de componentes) | Componentes de animación copiados como código fuente |
 
-## 2. Para qué se usó
+### 2. Para qué se usó
 
 - Diseñar la arquitectura por capas (controlador → servicio → repositorio) y por módulos.
 - Escribir el CRUD de alimentos con JDBC, JWT, el manejador global de errores y el servicio SOAP.
@@ -18,7 +94,7 @@
 - Construir la interfaz con React Hook Form + Zod y añadir las animaciones.
 - Encontrar y corregir errores al levantar el proyecto.
 
-## 3. Tres prompts usados (copiados tal cual)
+### 3. Tres prompts usados (copiados tal cual)
 
 1. > vamos a custruir esto y lo vamos a hacer con estos parametros aplicar Solid, java srpingboot, mvc, organizacion de carpetas modular y el front tiene que ser unico bien estrurado usa las skill diseño y busca mas si es necesario, al final en visual studio code el azul abre las dos carpetas en una front el otra backend y que corra en localhost
 
@@ -26,7 +102,7 @@
 
 3. > revisa y mira que este todo lo que pide y la rubirca bien cumplida adiocnal merjoa la interfaz mejora todo https://reactbits.dev/ de ese link saca todas las aniamciones posibles para que sea vea inceeible todo
 
-## 4. Qué generó la IA y qué modificó el estudiante
+### 4. Qué generó la IA y qué modificó el estudiante
 
 **Generado por la IA:** la estructura de paquetes del servidor, los controladores, servicios y repositorios,
 `JdbcRepositorioAlimento`, `FiltroJwt`, `ServicioSoapAlimentos`, `bd.sql`, las pantallas de React y el simulador NutriRed.
@@ -40,7 +116,7 @@ Después: ...
 Por qué: ...
 ```
 
-## 5. Errores de la IA detectados y cómo se corrigieron
+### 5. Errores de la IA detectados y cómo se corrigieron
 
 **a) Error 403 "La página expiró" al iniciar sesión (lo detectó el estudiante).**
 Al abrir la app, el estudiante no podía entrar y veía un 403. La IA había configurado la interfaz en el puerto 5173,
@@ -63,7 +139,7 @@ Al traducir el código al español, un script de la IA reemplazó palabras tambi
 (por ejemplo `org.springframework.data.jpa.repositorio`), y el proyecto dejó de compilar. Corrección: restaurar la copia
 de seguridad y repetir el renombrado sin tocar las líneas `import`.
 
-## 6. Partes escritas sin IA ✍️
+### 6. Partes escritas sin IA ✍️
 
 *(El estudiante indica aquí qué partes escribió él mismo: por ejemplo la idea y los datos personales del plan,
 el script de validación de cédula que trajo de clase, la conclusión del README, etc.)*

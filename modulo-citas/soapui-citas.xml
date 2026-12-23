@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<con:soapui-project name="Citas - Consultorio odontologico" resourceRoot="" soapui-version="5.7.2" xmlns:con="http://eviware.com/soapui/config"><con:settings/>
+<con:interface xsi:type="con:WsdlInterface" wsaVersion="NONE" name="CitasPortBinding" type="wsdl" bindingName="{http://vita.com/soap/citas}CitasPortBinding" soapVersion="1_1" anonymous="optional" definition="http://localhost:8081/soap/citas?wsdl" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"><con:settings/>
+<con:definitionCache type="TEXT" rootPart="http://localhost:8081/soap/citas?wsdl"><con:part><con:url>http://localhost:8081/soap/citas?wsdl</con:url><con:content><![CDATA[<?xml version='1.0' encoding='UTF-8'?><definitions xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd" xmlns:wsp="http://www.w3.org/ns/ws-policy" xmlns:wsp1_2="http://schemas.xmlsoap.org/ws/2004/09/policy" xmlns:wsam="http://www.w3.org/2007/05/addressing/metadata" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:tns="http://vita.com/soap/citas" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns="http://schemas.xmlsoap.org/wsdl/" targetNamespace="http://vita.com/soap/citas" name="ServicioCitas">
+<types>
+<xsd:schema>
+<xsd:import namespace="http://vita.com/soap/citas" schemaLocation="http://localhost:8081/soap/citas?xsd=1"/>
+</xsd:schema>
+</types>
+<message name="consultarCitaPorCodigo">
+<part name="parameters" element="tns:consultarCitaPorCodigo"/>
+</message>
+<message name="consultarCitaPorCodigoResponse">
+<part name="parameters" element="tns:consultarCitaPorCodigoResponse"/>
+</message>
+<message name="CitaFault">
+<part name="fault" element="tns:CitaFault"/>
+</message>
+<portType name="ServicioSoapCitas">
+<operation name="consultarCitaPorCodigo">
+<input wsam:Action="http://vita.com/soap/citas/ServicioSoapCitas/consultarCitaPorCodigoRequest" message="tns:consultarCitaPorCodigo"/>
+<output wsam:Action="http://vita.com/soap/citas/ServicioSoapCitas/consultarCitaPorCodigoResponse" message="tns:consultarCitaPorCodigoResponse"/>
+<fault message="tns:CitaFault" name="CitaFault" wsam:Action="http://vita.com/soap/citas/ServicioSoapCitas/consultarCitaPorCodigo/Fault/CitaFault"/>
+</operation>
+</portType>
+<binding name="CitasPortBinding" type="tns:ServicioSoapCitas">
+<soap:binding transport="http://schemas.xmlsoap.org/soap/http" style="document"/>
+<operation name="consultarCitaPorCodigo">
+<soap:operation soapAction=""/>
+<input>
+<soap:body use="literal"/>
+</input>
+<output>
+<soap:body use="literal"/>
+</output>
+<fault name="CitaFault">
+<soap:fault name="CitaFault" use="literal"/>
+</fault>
+</operation>
+</binding>
+<service name="ServicioCitas">
+<port name="CitasPort" binding="tns:CitasPortBinding">
+<soap:address location="http://localhost:8081/soap/citas"/>
+</port>
+</service>
+</definitions>]]></con:content><con:type>http://schemas.xmlsoap.org/wsdl/</con:type></con:part>
+<con:part><con:url>http://localhost:8081/soap/citas?xsd=1</con:url><con:content><![CDATA[<?xml version='1.0' encoding='UTF-8'?><xs:schema xmlns:tns="http://vita.com/soap/citas" xmlns:xs="http://www.w3.org/2001/XMLSchema" version="1.0" targetNamespace="http://vita.com/soap/citas">
+
+<xs:element name="CitaFault" nillable="true" type="tns:detalleCitaFault"/>
+
+<xs:element name="consultarCitaPorCodigo" type="tns:consultarCitaPorCodigo"/>
+
+<xs:element name="consultarCitaPorCodigoResponse" type="tns:consultarCitaPorCodigoResponse"/>
+
+<xs:complexType name="consultarCitaPorCodigo">
+<xs:sequence>
+<xs:element name="codigo" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="consultarCitaPorCodigoResponse">
+<xs:sequence>
+<xs:element name="cita" type="tns:cita" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="cita">
+<xs:sequence>
+<xs:element name="codigo" type="xs:string" minOccurs="0"/>
+<xs:element name="pacienteNombre" type="xs:string" minOccurs="0"/>
+<xs:element name="fechaHora" type="xs:string" minOccurs="0"/>
+<xs:element name="duracionMin" type="xs:int" minOccurs="0"/>
+<xs:element name="estado" type="xs:string" minOccurs="0"/>
+<xs:element name="odontologo" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+
+<xs:complexType name="detalleCitaFault">
+<xs:sequence>
+<xs:element name="tipo" type="xs:string" minOccurs="0"/>
+<xs:element name="codigoConsultado" type="xs:string" minOccurs="0"/>
+</xs:sequence>
+</xs:complexType>
+</xs:schema>]]></con:content><con:type>http://www.w3.org/2001/XMLSchema</con:type></con:part></con:definitionCache>
+<con:endpoints><con:endpoint>http://localhost:8081/soap/citas</con:endpoint></con:endpoints>
+<con:operation isOneWay="false" action="" name="consultarCitaPorCodigo" bindingOperationName="consultarCitaPorCodigo" type="Request-Response" inputName="consultarCitaPorCodigo" receivesAttachments="false" sendsAttachments="false" anonymous="optional"><con:settings/>
+<con:call name="1 Codigo existente - datos reales"><con:settings/><con:encoding>UTF-8</con:encoding><con:endpoint>http://localhost:8081/soap/citas</con:endpoint><con:request><![CDATA[<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:cit="http://vita.com/soap/citas">
+  <soapenv:Header/>
+  <soapenv:Body>
+    <cit:consultarCitaPorCodigo>
+      <codigo>CIT-0001</codigo>
+    </cit:consultarCitaPorCodigo>
+  </soapenv:Body>
+</soapenv:Envelope>]]></con:request></con:call>
+<con:call name="2 Codigo inexistente - SOAP Fault"><con:settings/><con:encoding>UTF-8</con:encoding><con:endpoint>http://localhost:8081/soap/citas</con:endpoint><con:request><![CDATA[<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:cit="http://vita.com/soap/citas">
+  <soapenv:Header/>
+  <soapenv:Body>
+    <cit:consultarCitaPorCodigo>
+      <codigo>CIT-9999</codigo>
+    </cit:consultarCitaPorCodigo>
+  </soapenv:Body>
+</soapenv:Envelope>]]></con:request></con:call>
+<con:call name="3 Codigo vacio - SOAP Fault"><con:settings/><con:encoding>UTF-8</con:encoding><con:endpoint>http://localhost:8081/soap/citas</con:endpoint><con:request><![CDATA[<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:cit="http://vita.com/soap/citas">
+  <soapenv:Header/>
+  <soapenv:Body>
+    <cit:consultarCitaPorCodigo>
+      <codigo></codigo>
+    </cit:consultarCitaPorCodigo>
+  </soapenv:Body>
+</soapenv:Envelope>]]></con:request></con:call>
+</con:operation></con:interface><con:properties/></con:soapui-project>
