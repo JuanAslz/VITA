@@ -3,6 +3,7 @@ import { http, type Sesion } from './cliente'
 import type {
   Perfil, Alimento, Categoria, DatosAlimento, PaginaAlimentos, Receta, RanuraComida, RegistroComida,
   ResumenNutricion, Dia, Sesion as SesionEntreno, ResumenProgreso, RegistroPeso, AguaDia, EstimacionAlimento,
+  Cita, DatosCita, Odontologo,
 } from './tipos'
 
 export const api = {
@@ -38,6 +39,19 @@ export const api = {
   /** Tabla relacionada: alimenta el select y el filtro. */
   categorias: {
     listar: () => http.obtener<Categoria[]>('/categorias'),
+  },
+
+  /** Módulo de citas del consultorio odontológico. */
+  citas: {
+    listar: () => http.obtener<Cita[]>('/citas'),
+    crear: (datos: DatosCita) => http.enviar<Cita>('/citas', datos),
+    actualizar: (id: number, datos: DatosCita) => http.actualizar<Cita>(`/citas/${id}`, datos),
+    eliminar: (id: number) => http.eliminar<void>(`/citas/${id}`),
+  },
+
+  /** Tabla relacionada: alimenta el select del formulario de citas. */
+  odontologos: {
+    listar: () => http.obtener<Odontologo[]>('/odontologos'),
   },
 
   recetas: {

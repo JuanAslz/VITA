@@ -12,6 +12,7 @@ const PESTANAS = [
   { ruta: '/alimentos', icono: 'catalogo', etiqueta: 'Alimentos', subtitulo: 'Catálogo' },
   { ruta: '/entrenamiento', icono: 'entrenamiento', etiqueta: 'Entreno', subtitulo: 'Lunes a viernes' },
   { ruta: '/progreso', icono: 'progreso', etiqueta: 'Progreso', subtitulo: 'Tu evolución' },
+  { ruta: '/citas', icono: 'cita', etiqueta: 'Citas', subtitulo: 'Consultorio odontológico' },
 ]
 
 /** En pantallas anchas la navegación es un Dock con magnificación; en el teléfono, la barra inferior. */

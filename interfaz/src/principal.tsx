@@ -9,6 +9,7 @@ import { PaginaAcceso } from './funcionalidades/acceso/PaginaAcceso'
 import { PaginaInicio } from './funcionalidades/inicio/PaginaInicio'
 import { PaginaNutricion } from './funcionalidades/nutricion/PaginaNutricion'
 import { PaginaAlimentos } from './funcionalidades/alimentos/PaginaAlimentos'
+import { PaginaCitas } from './funcionalidades/citas/PaginaCitas'
 import { PaginaEntrenamiento } from './funcionalidades/entrenamiento/PaginaEntrenamiento'
 import { PaginaProgreso } from './funcionalidades/progreso/PaginaProgreso'
 
@@ -25,6 +26,7 @@ function Raiz() {
           <Route path="/alimentos" element={<PaginaAlimentos />} />
           <Route path="/entrenamiento" element={<PaginaEntrenamiento />} />
           <Route path="/progreso" element={<PaginaProgreso />} />
+          <Route path="/citas" element={<PaginaCitas />} />
           <Route path="*" element={<PaginaInicio />} />
         </Route>
       </Routes>

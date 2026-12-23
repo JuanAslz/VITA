@@ -29,6 +29,20 @@ export interface PaginaAlimentos { contenido: Alimento[]; total: number }
 
 export interface Categoria { id: number; codigo: string; nombre: string }
 
+// --- Módulo de citas (consultorio odontológico) ---
+export type EstadoCita = 'AGENDADA' | 'ATENDIDA' | 'CANCELADA'
+
+/** Lo que se envía al crear o editar (SolicitudCita en el servidor). */
+export interface DatosCita {
+  codigo: string; pacienteNombre: string; cedula: string
+  fechaHora: string; duracionMin: number; estado: EstadoCita; odontologoId: number
+}
+
+/** Lo que devuelve la API (RespuestaCita): los mismos datos más el id y el nombre del odontólogo. */
+export interface Cita extends DatosCita { id: number; odontologoNombre: string }
+
+export interface Odontologo { id: number; nombre: string; valorConsulta: number }
+
 export interface IngredienteReceta { alimentoId: number; nombre: string; gramos: number; nota: string }
 
 export interface Receta {

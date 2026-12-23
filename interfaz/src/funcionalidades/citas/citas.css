@@ -1,0 +1,6 @@
+/* Estilos propios del módulo de citas (lo demás viene de global.css). */
+.cita-odontologo { font-size: 13px; color: var(--verde-3); font-weight: 600; }
+.cita-estado { font-size: 10.5px; font-weight: 700; padding: 3px 8px; border-radius: 6px; margin-right: 4px; }
+.cita-estado.agendada { background: var(--lima-soft); color: var(--verde-2); }
+.cita-estado.atendida { background: var(--agua-soft); color: #1d5a83; }
+.cita-estado.cancelada { background: #fbe9e7; color: #a93226; }
